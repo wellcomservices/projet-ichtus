@@ -545,3 +545,7 @@ h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); font-weight: 800; letter-
 @media (max-width: 860px) { .phero-art { display: none; } }
 .phero-art .logo-anim .l-b { mix-blend-mode: multiply; }
 .stage .hl { display: inline-block; white-space: nowrap; line-height: 1.1; }
+.role-who { margin-top: .4rem; padding-top: .9rem; border-top: 1px solid rgb(255 255 255 / .25); }
+.examples { margin-top: 1.6rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 1.1rem 1.3rem; display: grid; gap: .35rem; }
+.examples p:not(.opt-k) { color: var(--ink-soft); margin: 0 !important; }
+.examples b { color: var(--violet-dark); }

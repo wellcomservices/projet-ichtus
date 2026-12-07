@@ -143,7 +143,7 @@ home = f'''
     <ol class="steps">
       <li><span class="step-n">1</span><h3>Une vidéo</h3><p>Des vidéos courtes posent les vraies questions de la vie : le sens, la souffrance, l'amour, Dieu.</p></li>
       <li><span class="step-n">2</span><h3>Un live</h3><p>La personne rejoint un direct pour poser ses questions et rencontrer l'équipe.</p></li>
-      <li class="step-key"><span class="step-n">3</span><h3>Un conseiller, pendant un an</h3><p>Un bénévole formé l'accompagne personnellement, découvre avec elle l'Évangile et l'oriente vers une église.</p></li>
+      <li class="step-key"><span class="step-n">3</span><h3>Un conseiller, pendant un an</h3><p>Un bénévole formé la prend par la main : un appel par semaine les six premiers mois, puis toutes les deux semaines, jusqu'à ce qu'elle s'enracine dans une église.</p></li>
     </ol>
     <a class="link" href="vision.html">Découvrir notre vision</a>
   </div>

@@ -52,18 +52,18 @@ vision = '''
     <p>Chaque jour, des vidéos chrétiennes touchent des personnes qui n'ont jamais mis les pieds dans une église. Mais après la vidéo, que se passe-t-il ? Les questions restent, et pousser la porte d'une église inconnue intimide.</p>
     <p>Le contenu ne suffit pas. Ce qui change une vie, c'est une relation : quelqu'un qui écoute, qui répond, qui marche à côté.</p>
   </div>
-  <div class="quote"><p>« Vous êtes la lumière du monde. Une ville située sur une montagne ne peut être cachée. »</p><p class="quote-ref">Matthieu 5:14</p></div>
+  <div class="quote"><p>« Allez, faites de toutes les nations des disciples… et enseignez-leur à observer tout ce que je vous ai prescrit. »</p><p class="quote-ref">Matthieu 28:19-20</p></div>
 </div></section>
 
 <section class="block block-white reveal"><div class="wrap">
   <p class="eyebrow">Notre réponse</p>
   <h2>Un chemin en quatre étapes, du premier clic à l'église locale</h2>
-  <p class="section-lead">Pensé pour quelqu'un qui n'a jamais ouvert une Bible. ICHTUS commence sur la Côte d'Azur, main dans la main avec les églises locales, avant de s'ouvrir à toute la France.</p>
+  <p class="section-lead">ICHTUS est une communauté qui a pour but de faire des disciples, comme Jésus l'a confié à son Église. Le chemin est pensé pour quelqu'un qui n'a jamais ouvert une Bible. ICHTUS commence sur la Côte d'Azur, main dans la main avec les églises locales, avant de s'ouvrir à toute la France.</p>
   <ol class="steps steps-4">
     <li><span class="step-n">1</span><h3>Elle découvre</h3><p>Une vidéo courte la touche sur une question qu'elle se pose.</p></li>
     <li><span class="step-n">2</span><h3>Elle rencontre</h3><p>Elle rejoint un live et pose ses questions en direct.</p></li>
-    <li><span class="step-n">3</span><h3>Elle est accompagnée</h3><p>Un conseiller formé marche avec elle pendant un an.</p></li>
-    <li class="step-key"><span class="step-n">4</span><h3>Elle trouve une église</h3><p>Elle est orientée vers une église locale pour continuer sa route.</p></li>
+    <li><span class="step-n">3</span><h3>Elle grandit</h3><p>Un conseiller la prend par la main : pendant un an, elle grandit et devient disciple.</p></li>
+    <li class="step-key"><span class="step-n">4</span><h3>Elle s'enracine</h3><p>Elle est orientée vers une église locale pour continuer sa route.</p></li>
   </ol>
 </div></section>
 
@@ -71,8 +71,8 @@ vision = '''
   <h2>Ce qui rend ICHTUS différent</h2>
   <ul class="diff">
     <li>''' + ic('personne') + '''<h3>Une vraie personne</h3><p>Pas un robot ni une simple vidéo : un conseiller qui connaît son prénom et son histoire.</p></li>
-    <li>''' + ic('calendrier') + '''<h3>Pendant un an</h3><p>Le temps qu'il faut pour que les questions mûrissent et que la foi prenne racine.</p></li>
-    <li>''' + ic('diplome') + '''<h3>Des conseillers formés</h3><p>Chaque conseiller est formé et soutenu par le pôle accompagnement avant et pendant sa mission.</p></li>
+    <li>''' + ic('calendrier') + '''<h3>Pendant un an</h3><p>Un appel par semaine les six premiers mois, puis toutes les deux semaines : le temps que la foi prenne racine.</p></li>
+    <li>''' + ic('diplome') + '''<h3>Des conseillers formés</h3><p>Avant son premier accompagnement, chaque conseiller suit de courtes vidéos de formation, puis un entretien.</p></li>
     <li>''' + ic('eglise') + '''<h3>Le lien avec l'église locale</h3><p>ICHTUS ne remplace pas l'église : il y conduit, avec des églises partenaires.</p></li>
   </ul>
 </div></section>
@@ -119,7 +119,8 @@ benevole = '''
 <section class="block reveal"><div class="wrap">
   <div class="two-roles two-roles-top">
     <div class="role role-main"><p class="tag">Engagement d'un an</p><h3>Devenir conseiller</h3><p>Tu accompagnes une personne en ligne pendant un an : tu l'écoutes, tu réponds à ses questions, tu découvres l'Évangile avec elle et tu l'aides à trouver une église.</p>
-      <ul class="checks checks-light"><li>Une formation avant de commencer</li><li>Le soutien du pôle accompagnement</li><li>Des échanges à distance, à ton rythme</li><li>Un engagement selon la charte</li></ul></div>
+      <ul class="checks checks-light"><li>Les six premiers mois : un appel par semaine</li><li>De six à douze mois : un appel toutes les deux semaines</li><li>Une formation avant de commencer : de courtes vidéos, puis un entretien</li><li>Le soutien du pôle accompagnement tout au long de l'année</li></ul>
+      <p class="role-who"><b>Qui peut devenir conseiller ?</b> Un chrétien qui vit sa foi, membre d'une église locale, qui aime écouter et encourager.</p></div>
     <div class="role"><p class="tag tag-soft">Selon ton temps</p><h3>Servir dans un pôle</h3><p>Tu veux aider sans accompagner quelqu'un pendant un an ? Rejoins un pôle : prière, médias, communication, événements, administration… Tu donnes le temps que tu peux.</p></div>
   </div>
 </div></section>
@@ -193,20 +194,24 @@ ambassadeur = '''
     </div>
     <div class="don-amounts" role="radiogroup" aria-label="Montant du don">
       <label><input type="radio" name="amt" data-note="Un coup de pouce régulier, qui nous aide à prévoir."><span>10 €</span></label>
-      <label><input type="radio" name="amt" checked data-note="Le montant que nous estimons nécessaire pour atteindre et accompagner une personne."><span>30 €</span></label>
-      <label><input type="radio" name="amt" data-note="Pour soutenir davantage le lancement et les premières vidéos."><span>50 €</span></label>
+      <label><input type="radio" name="amt" checked data-note="Une personne atteinte et accompagnée chaque mois : la publicité, le kit de l'Évangile et les outils de l'accompagnement."><span>30 €</span></label>
+      <label><input type="radio" name="amt" data-note="Deux personnes atteintes et accompagnées chaque mois."><span>60 €</span></label>
       <label><input type="radio" name="amt" data-note="Chaque montant compte, du plus petit au plus grand."><span>Autre</span></label>
     </div>
-    <p class="don-note" id="don-note">Le montant que nous estimons nécessaire pour atteindre et accompagner une personne.</p>
+    <p class="don-note" id="don-note">Une personne atteinte et accompagnée chaque mois : la publicité, le kit de l'Évangile et les outils de l'accompagnement.</p>
     <a class="btn" href="#" data-demo-link>Je donne avec HelloAsso</a>
   </div>
   <div>
-    <h2>Ton soutien contribue à</h2>
+    <h2>Ce que couvrent 30 €</h2>
     <ul class="contrib">
-      <li>''' + ic('video') + '''<div><h3>Produire les contenus</h3><p>Écrire, tourner et monter les vidéos qui touchent les personnes.</p></div></li>
-      <li>''' + ic('diffuser') + '''<div><h3>Les diffuser</h3><p>Faire connaître ces vidéos là où les personnes cherchent.</p></div></li>
-      <li>''' + ic('former') + '''<div><h3>Former et accompagner</h3><p>Préparer les conseillers et les soutenir pendant leur année d'accompagnement.</p></div></li>
+      <li>''' + ic('diffuser') + '''<div><h3>La publicité pour l'atteindre</h3><p>Faire apparaître nos vidéos là où la personne cherche.</p></div></li>
+      <li>''' + ic('spirituel') + '''<div><h3>Le kit d'envoi de l'Évangile</h3><p>L'Évangile et son kit, envoyés à la personne qui souhaite le recevoir.</p></div></li>
+      <li>''' + ic('accompagnement') + '''<div><h3>Les outils de l'accompagnement</h3><p>Ce dont le conseiller a besoin pour l'accompagner pendant un an.</p></div></li>
     </ul>
+    <div class="examples"><p class="opt-k">Le don mensuel, concrètement</p>
+      <p><b>30 € par mois</b> : une personne atteinte et accompagnée chaque mois</p>
+      <p><b>60 € par mois</b> : deux personnes</p>
+      <p><b>90 € par mois</b> : trois personnes</p></div>
   </div>
 </div></section>
 
@@ -245,7 +250,7 @@ ARTICLES = [
  dict(slug='article-premiers-conseillers', cat='Bénévolat', date='7 décembre 2026', iso='2026-12-07', cover='cover-conseillers',
       title="Nous cherchons nos premiers conseillers", chapo="Ce que fait un conseiller, l'engagement que cela représente et la formation prévue.",
       body=["Le conseiller est le cœur d'ICHTUS. Pendant un an, il accompagne en ligne une personne qui a découvert l'Évangile : il l'écoute, répond à ses questions, lit la Bible avec elle et l'aide à trouver une église.",
-            "C'est un engagement fort, c'est pourquoi chaque conseiller est formé avant de commencer et soutenu par le pôle accompagnement tout au long de l'année.",
+            "Le rythme est clair : un appel par semaine pendant les six premiers mois, puis un appel toutes les deux semaines jusqu'à la fin de l'année. Avant son premier accompagnement, chaque conseiller est formé par de courtes vidéos, puis un entretien.", "Qui peut devenir conseiller ? Un chrétien qui vit sa foi, membre d'une église locale, qui aime écouter et encourager.",
             "Tu n'es pas prêt pour un an ? Il y a d'autres façons de servir, dans les pôles prière, médias, communication, événements ou administration."]),
 ]
 COVERS = {
