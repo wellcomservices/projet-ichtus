@@ -39,3 +39,72 @@ document.querySelectorAll('[data-demo-link]').forEach(a => a.addEventListener('c
   e.preventDefault();
   a.textContent = 'Maquette : HelloAsso sera branché ici';
 }));
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Compteurs qui défilent
+const counters = document.querySelectorAll('[data-count]');
+if (counters.length && 'IntersectionObserver' in window && !reduce) {
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1200;
+    const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = 0; requestAnimationFrame(step); co.unobserve(el);
+  }), { threshold: .6 });
+  counters.forEach(el => co.observe(el));
+}
+
+// Carte de France
+const map = document.getElementById('france');
+if (map) {
+  const deps = [...map.querySelectorAll('.deps path')];
+  const home = map.querySelector('#dep-06');
+  const hb = home.getBBox(), hx = hb.x + hb.width / 2, hy = hb.y + hb.height / 2;
+  const beacon = map.querySelector('.beacon');
+  beacon.setAttribute('transform', `translate(${hx} ${hy})`);
+  home.classList.add('home');
+  const maxD = 620;
+  deps.forEach(p => {
+    const b = p.getBBox(), d = Math.hypot(b.x + b.width / 2 - hx, b.y + b.height / 2 - hy);
+    p.style.setProperty('--delay', reduce ? '0s' : `${(d / maxD * 2.4).toFixed(2)}s`);
+  });
+  const light = () => map.classList.add('lit');
+  if ('IntersectionObserver' in window && !reduce) {
+    const mo = new IntersectionObserver(es => { if (es[0].isIntersecting) { light(); mo.disconnect(); } }, { threshold: .35 });
+    mo.observe(map);
+  } else light();
+
+  const name = document.getElementById('dep-name'), msg = document.getElementById('dep-msg'), sel = document.getElementById('dep-select');
+  const local = ['06', '83', '13', '04', '05', '84'];
+  const show = p => {
+    deps.forEach(x => x.classList.toggle('sel', x === p));
+    name.textContent = `${p.dataset.id} · ${p.dataset.name}`;
+    msg.textContent = p.dataset.id === '06' ? "C'est ici que tout commence. Rejoins l'équipe de lancement."
+      : local.includes(p.dataset.id) ? 'Tout près de notre premier foyer. Ton église peut être parmi les premières partenaires.'
+      : "Pas encore d'équipe ici. Et si c'était toi qui allumais la lumière dans ton département ?";
+  };
+  deps.forEach(p => {
+    p.addEventListener('mouseenter', () => show(p));
+    p.addEventListener('click', () => { show(p); sel.value = p.dataset.id; });
+  });
+  sel.addEventListener('change', () => { const p = map.querySelector(`#dep-${sel.value}`); if (p) show(p); });
+}
+
+// Simulateur de don
+const range = document.getElementById('sim-range');
+if (range) {
+  const amt = document.getElementById('sim-amount'), ppl = document.getElementById('sim-people'), cta = document.getElementById('sim-cta'), dots = document.getElementById('sim-dots');
+  const upd = () => {
+    const v = +range.value, n = Math.floor(v * 12 / 30);
+    amt.textContent = v; ppl.textContent = n; cta.textContent = `Je donne ${v} € par mois`;
+    range.style.setProperty('--p', `${(v - range.min) / (range.max - range.min) * 100}%`);
+    dots.innerHTML = '<span></span>'.repeat(Math.min(n, 60));
+  };
+  range.addEventListener('input', upd); upd();
+}
+
+// Barre d'action qui apparaît après le haut de page
+const sticky = document.getElementById('sticky-cta'), stage = document.querySelector('.stage');
+if (sticky && stage && 'IntersectionObserver' in window) {
+  new IntersectionObserver(es => sticky.classList.toggle('show', !es[0].isIntersecting)).observe(stage);
+}

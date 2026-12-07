@@ -302,3 +302,68 @@ h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); font-weight: 800; letter-
 .two h2 + .checks { margin-top: 1.4rem; }
 .phero { background: url("img/logo.svg") no-repeat right max(1.25rem, calc((100% - 1160px) / 2 + 2rem)) center / clamp(160px, 20vw, 260px); }
 @media (max-width: 860px) { .phero { background: none; } }
+
+/* Carte de France */
+.carte { background: var(--ink); color: #fff; padding: clamp(3.5rem, 7vw, 6rem) 0; overflow: hidden; }
+.carte-in { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.eyebrow-light { color: var(--cyan); }
+.carte h2 { color: #fff; }
+.hl-y { color: var(--yellow); }
+.carte-lead { color: #CFCBE0; margin-top: 1rem; }
+.dep-pick { display: grid; gap: .4rem; margin-top: 1.6rem; font-weight: 600; font-size: .9375rem; }
+.dep-pick select { font: 500 1rem var(--body); padding: .75rem 1rem; border-radius: 12px; border: 1.5px solid #3A3556; background: #221E3B; color: #fff; }
+.dep-card { margin-top: 1rem; background: #221E3B; border: 1px solid #3A3556; border-radius: var(--r); padding: 1.3rem 1.4rem; }
+.dep-name { font: 800 1.25rem var(--display); color: var(--yellow); }
+.dep-msg { color: #E6E3F2; margin-top: .3rem; min-height: 3.2em; }
+.dep-ctas { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.carte-map { position: relative; }
+#france { width: 100%; height: auto; overflow: visible; }
+#france .deps path { fill: #241F44; stroke: #16132B; stroke-width: .8; cursor: pointer; transition: fill .6s ease var(--delay, 0s), opacity .3s; }
+#france.lit .deps path { fill: #4B3BB0; }
+#france .deps path:hover, #france .deps path.sel { fill: var(--cyan) !important; transition-delay: 0s; }
+#france .deps path.home { fill: var(--yellow) !important; transition-delay: 0s; }
+#france .deps path.home.sel { fill: #FFE08A !important; }
+.beacon { pointer-events: none; }
+.beacon .core { fill: #fff; }
+.beacon .ring { fill: none; stroke: var(--yellow); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+.beacon .r-b { animation-delay: 1.2s; }
+@keyframes ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(4.5); opacity: 0; } }
+.carte-hint { text-align: center; font-size: .8125rem; color: #A9A4C0; margin-top: .6rem; }
+@media (max-width: 860px) { .carte-in { grid-template-columns: 1fr; } .carte-map { order: -1; } }
+@media (prefers-reduced-motion: reduce) { .beacon .ring { animation: none; opacity: 0; } #france .deps path { transition: none; } }
+
+/* Simulateur de don */
+.impact { padding: clamp(3.5rem, 7vw, 5.5rem) 0; background: #fff; border-block: 1px solid var(--line); }
+.impact-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.sim { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 2rem; display: grid; gap: 1.1rem; }
+.sim-label { font: 700 1.125rem var(--display); }
+.sim-label output { color: var(--violet-dark); font-size: 1.5rem; }
+#sim-range { -webkit-appearance: none; appearance: none; width: 100%; height: 10px; border-radius: 999px; background: linear-gradient(to right, var(--violet) var(--p, 10%), #E4E0D6 var(--p, 10%)); cursor: pointer; }
+#sim-range::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); border: 3px solid var(--ink); }
+#sim-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--yellow); border: 3px solid var(--ink); }
+.sim-result { display: flex; align-items: center; gap: 1rem; }
+.sim-big { font: 800 3.6rem/1 var(--display); color: var(--violet-dark); letter-spacing: -.04em; min-width: 2.2ch; }
+.sim-text { color: var(--ink-soft); }
+.sim-dots { display: flex; flex-wrap: wrap; gap: 6px; min-height: 14px; }
+.sim-dots span { width: 14px; height: 14px; border-radius: 50%; background: var(--violet); animation: popdot .3s ease backwards; }
+.sim-dots span:nth-child(3n) { background: var(--cyan); }
+.sim-dots span:nth-child(5n) { background: var(--yellow); }
+@keyframes popdot { from { transform: scale(0); } }
+.sim .btn { justify-self: start; }
+@media (max-width: 860px) { .impact-in { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .sim-dots span { animation: none; } }
+
+/* Barre d'action collante */
+.sticky-cta { position: fixed; left: 50%; bottom: 1rem; z-index: 15; display: flex; align-items: center; gap: .5rem; background: var(--ink); color: #fff; padding: .5rem .5rem .5rem 1.2rem; border-radius: 999px; box-shadow: 0 10px 30px rgb(22 19 43 / .3); transform: translate(-50%, 160%); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.sticky-cta.show { transform: translate(-50%, 0); }
+.sc-text { font: 700 .875rem var(--display); white-space: nowrap; margin-right: .4rem; }
+@media (max-width: 600px) { .sc-text { display: none; } .sticky-cta { padding: .45rem; } .sticky-cta .btn { padding: .55rem .9rem; font-size: .875rem; } }
+@media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }
+
+/* Boutons un peu plus vivants */
+.btn { transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+.sticky-cta .btn { white-space: nowrap; }
+#france.lit .deps path { fill: #3E3296; }
