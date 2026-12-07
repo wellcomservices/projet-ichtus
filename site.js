@@ -1,5 +1,18 @@
 document.documentElement.classList.add('js');
 
+// Intro lumineuse (une fois par visite)
+const root = document.documentElement;
+const introDone = new Promise(resolve => {
+  const intro = document.getElementById('intro');
+  if (!intro || !root.classList.contains('intro-on')) { root.classList.remove('intro-on', 'intro-hold'); resolve(); return; }
+  try { sessionStorage.setItem('ichtusIntro', '1'); } catch (e) {}
+  let done = false;
+  const reveal = () => root.classList.remove('intro-hold');
+  const finish = () => { if (done) return; done = true; reveal(); root.classList.remove('intro-on'); intro.remove(); resolve(); };
+  const t1 = setTimeout(reveal, 4400), t2 = setTimeout(finish, 5300);
+  intro.querySelector('.intro-skip').addEventListener('click', () => { clearTimeout(t1); clearTimeout(t2); finish(); });
+});
+
 // Compte à rebours jusqu'au lancement officiel
 const cd = document.querySelector('.countdown');
 if (cd) {
@@ -174,14 +187,16 @@ if (wrap && school && stageEl && !reduce && wrap.animate) {
   };
 
   const cycle = async () => {
-    await wait(2900);                 // le premier dessin
+    await introDone;
+    await wait(3600);                 // le premier dessin, puis un temps de repos
+    let first = true;
     for (;;) {
       if (document.hidden) { await wait(1000); continue; }
-      await lightUp();
-      lightOff();
+      if (!first) { await lightUp(); lightOff(); } else { lightOff(); }
+      first = false;
       await swimAway();
       await comeBack();
-      await wait(3000);               // l'ampoule reste un moment au repos
+      await wait(5000);               // l'ampoule reste un moment au repos
     }
   };
   cycle();
