@@ -544,3 +544,4 @@ h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); font-weight: 800; letter-
 .phero-art .bulb-glow { top: 45%; }
 @media (max-width: 860px) { .phero-art { display: none; } }
 .phero-art .logo-anim .l-b { mix-blend-mode: multiply; }
+.stage .hl { display: inline-block; white-space: nowrap; line-height: 1.1; }
