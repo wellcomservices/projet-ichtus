@@ -133,7 +133,7 @@ if (wrap && school && stageEl && !reduce && wrap.animate) {
   const Y = '#FFC531', V = '#6D4AFF', C = '#22C3E6';
   // l'ampoule s'allume par à-coups, devient toute jaune, et brille de plus en plus
   const lightUp = async () => {
-    const svg = svgEl(), rays = [...svg.querySelectorAll('.l-ray')], la = svg.querySelector('.l-a'), lb = svg.querySelector('.l-b');
+    const svg = svgEl(), rays = [...svg.querySelectorAll('.l-ray')], la = svg.querySelector('.l-a'), lb = svg.querySelector('.l-b'), bar = svg.querySelector('.l-bar');
     rays.forEach(r => r.getAnimations().forEach(x => x.cancel()));
     const flick = [0, 1, 0, 0, 1, 0, .4, 1, .3, 1, 1];
     const offs = [0, .08, .12, .2, .26, .3, .4, .46, .5, .6, 1];
@@ -142,12 +142,11 @@ if (wrap && school && stageEl && !reduce && wrap.animate) {
     lb.animate(flick.map((k, i) => ({ stroke: k > .5 ? Y : C, offset: offs[i], easing: 'steps(1, end)' })), opt);
     glow.animate(flick.map((k, i) => ({ opacity: k * .9, transform: 'scale(1)', offset: offs[i], easing: 'steps(1, end)' })), opt);
     rays.forEach(r => r.animate(flick.map((k, i) => ({ opacity: .25 + k * .75, offset: offs[i], easing: 'steps(1, end)' })), opt));
-    svg.animate(flick.map((k, i) => ({ filter: `drop-shadow(0 0 ${k * 16}px rgba(255,197,49,${k * .9}))`, offset: offs[i], easing: 'steps(1, end)' })), opt);
     await wait(D);
     // la lumière s'intensifie
     glow.animate([{ opacity: .9, transform: 'scale(1)' }, { opacity: 1, transform: 'scale(1.9)' }], { duration: 1400, easing: 'ease-out', fill: 'forwards' });
-    svg.animate([{ filter: 'drop-shadow(0 0 16px rgba(255,197,49,.9))' }, { filter: 'drop-shadow(0 0 34px rgba(255,214,102,1)) brightness(1.25)' }], { duration: 1400, fill: 'forwards' });
-    rays.forEach((r, i) => r.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(2)', opacity: 1 }], { duration: 900, delay: i * 80, easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'forwards' }));
+    rays.forEach((r, i) => r.animate([{ strokeWidth: 6, opacity: 1 }, { strokeWidth: 9, opacity: 1 }], { duration: 700, delay: i * 80, easing: 'ease-out', fill: 'forwards' }));
+    bar.animate([{ stroke: '#FFC531' }, { stroke: '#FFF6D6' }], { duration: 1200, fill: 'forwards' });
     await wait(2600);
   };
 
