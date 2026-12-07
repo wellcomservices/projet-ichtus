@@ -525,3 +525,7 @@ h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); font-weight: 800; letter-
 .block-violet { background: var(--violet); color: #fff; }
 .block-violet h2 { color: #fff; }
 .block-violet .eyebrow-light { color: var(--yellow); }
+.stage .hl { position: relative; isolation: isolate; }
+.hl-glow { position: absolute; z-index: -1; left: 0; right: 0; top: 64%; bottom: 6%; background: #FFC531; box-shadow: 0 0 22px 4px rgb(255 197 49 / .75); opacity: 0; pointer-events: none; }
+.stage .hl { background: none; }
+.stage .hl::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 64%; bottom: 6%; background: var(--violet); }

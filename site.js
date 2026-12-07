@@ -127,6 +127,8 @@ if (sticky && stage && 'IntersectionObserver' in window) {
 const wrap = document.querySelector('.logo-wrap'), school = document.querySelector('.hero-school'), stageEl = document.querySelector('.stage');
 if (wrap && school && stageEl && !reduce && wrap.animate) {
   const glow = document.createElement('span'); glow.className = 'bulb-glow'; glow.setAttribute('aria-hidden', 'true'); wrap.prepend(glow);
+  const hl = document.querySelector('.stage .hl'), hlGlow = document.createElement('span');
+  hlGlow.className = 'hl-glow'; hlGlow.setAttribute('aria-hidden', 'true'); if (hl) hl.append(hlGlow);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const svgEl = () => wrap.querySelector('svg');
 
@@ -142,6 +144,7 @@ if (wrap && school && stageEl && !reduce && wrap.animate) {
     lb.animate(flick.map((k, i) => ({ stroke: k > .5 ? Y : C, offset: offs[i], easing: 'steps(1, end)' })), opt);
     glow.animate(flick.map((k, i) => ({ opacity: k * .9, transform: 'scale(1)', offset: offs[i], easing: 'steps(1, end)' })), opt);
     rays.forEach(r => r.animate(flick.map((k, i) => ({ opacity: .25 + k * .75, offset: offs[i], easing: 'steps(1, end)' })), opt));
+    hlGlow.animate(flick.map((k, i) => ({ opacity: k, offset: offs[i], easing: 'steps(1, end)' })), opt);
     await wait(D);
     // la lumière s'intensifie
     glow.animate([{ opacity: .9, transform: 'scale(1)' }, { opacity: 1, transform: 'scale(1.9)' }], { duration: 1400, easing: 'ease-out', fill: 'forwards' });
@@ -155,6 +158,8 @@ if (wrap && school && stageEl && !reduce && wrap.animate) {
     const svg = svgEl(), la = svg.querySelector('.l-a'), lb = svg.querySelector('.l-b');
     glow.getAnimations().forEach(x => x.cancel());
     glow.animate([{ opacity: 1, transform: 'scale(1.9)' }, { opacity: 0, transform: 'scale(1)' }], { duration: 700, fill: 'forwards' });
+    hlGlow.getAnimations().forEach(x => x.cancel());
+    hlGlow.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: 'forwards' });
     svg.getAnimations().forEach(x => { if (x.effect && x.effect.target === svg && !x.animationName) x.cancel(); });
     la.getAnimations().forEach(x => { if (!x.animationName) x.cancel(); });
     lb.getAnimations().forEach(x => { if (!x.animationName) x.cancel(); });
@@ -221,11 +226,11 @@ if (!reduce && document.body.animate) {
   const rnd = (a, b) => a + Math.random() * (b - a);
   const spawn = () => {
     if (document.hidden) return;
-    const n = Math.random() < .45 ? 1 : Math.floor(rnd(2, 6));
+    const n = Math.random() < .5 ? 3 : 7;
     const y0 = rnd(.15, .85) * innerHeight, dur = rnd(9000, 14000), W = innerWidth;
     for (let i = 0; i < n; i++) {
       const f = document.createElement('div'); f.className = 'drift';
-      const size = i === 0 ? rnd(30, 44) : rnd(18, 30), swap = Math.random() < .4;
+      const size = i === 0 ? rnd(32, 44) : rnd(18, 30), swap = Math.random() < .4;
       f.innerHTML = fishSvg(size, swap ? '#22C3E6' : '#6D4AFF', swap ? '#6D4AFF' : '#22C3E6');
       sea.append(f);
       const dy = i === 0 ? 0 : rnd(-60, 60), lag = i * rnd(250, 500), y = y0 + dy, wav = rnd(10, 26);
