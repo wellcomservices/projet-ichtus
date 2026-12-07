@@ -115,9 +115,9 @@ if (range) {
     const prev = dots.children.length, want = Math.min(n, 60);
     while (dots.children.length > want) dots.lastElementChild.remove();
     for (let i = prev; i < want; i++) {
-      const k = i % 5, a = k === 1 || k === 4 ? '#FFC531' : k === 2 ? '#22C3E6' : '#6D4AFF';
+      const k = i % 5, a = k === 2 ? '#22C3E6' : '#6D4AFF', bb = k === 2 ? '#6D4AFF' : '#22C3E6';
       const f = document.createElement('span'); f.className = 'sim-fish'; f.style.setProperty('--d', `${(i % 7) * -0.23}s`);
-      f.innerHTML = `<svg viewBox="0 0 40 24" width="30" height="18"><path d="M2 12 C 8 3, 22 2, 30 9 L38 3 C 36 9, 36 15, 38 21 L30 15 C 22 22, 8 21, 2 12 Z" fill="${a}"/></svg>`;
+      f.innerHTML = `<svg viewBox="-10 -10 120 124" width="32" height="32"><g transform="rotate(10 50 52)"><g transform="translate(0 6)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12 C 24 12, 14 40, 26 56 C 36 68, 46 72, 67 97" stroke="${a}" stroke-width="12"/><path d="M50 12 C 76 12, 86 40, 74 56 C 64 68, 54 72, 38 90" stroke="${bb}" stroke-width="12"/><path d="M40 38 L60 38" stroke="#FFC531" stroke-width="9"/></g></g></svg>`;
       dots.append(f);
     }
   };
@@ -193,10 +193,10 @@ if (wrap && school && stageEl && !reduce && wrap.animate) {
     school.querySelectorAll('.hf').forEach((f, i) => {
       const dist = sr.width / 2 + away + 500;
       f.animate([
-        { opacity: 0, transform: 'translateX(320px) rotate(0deg)' },
-        { opacity: 1, offset: .15, transform: `translateX(${320 - dist * .15}px) translateY(-6px) rotate(-7deg)` },
-        { opacity: 1, offset: .6, transform: `translateX(${320 - dist * .6}px) translateY(6px) rotate(7deg)` },
-        { opacity: 0, transform: `translateX(${320 - dist}px) rotate(0deg)` }],
+        { opacity: 0, transform: 'translateX(320px) rotate(-80deg)' },
+        { opacity: 1, offset: .15, transform: `translateX(${320 - dist * .15}px) translateY(-6px) rotate(-74deg)` },
+        { opacity: 1, offset: .6, transform: `translateX(${320 - dist * .6}px) translateY(6px) rotate(-86deg)` },
+        { opacity: 0, transform: `translateX(${320 - dist}px) rotate(-80deg)` }],
         { duration: 3700, delay: 120 + i * 70, easing: 'linear', fill: 'both' });
     });
     await swim.finished;
@@ -229,7 +229,7 @@ if (wrap && school && stageEl && !reduce && wrap.animate) {
 if (!reduce && document.body.animate) {
   const sea = document.createElement('div'); sea.className = 'drift-sea'; sea.setAttribute('aria-hidden', 'true'); document.body.append(sea);
   const FA = 'M50 12 C 24 12, 14 40, 26 56 C 36 68, 46 72, 67 97', FB = 'M50 12 C 76 12, 86 40, 74 56 C 64 68, 54 72, 38 90';
-  const fishSvg = (size, a) => `<svg width="${size}" height="${Math.round(size * .6)}" viewBox="0 0 40 24"><path d="M2 12 C 8 3, 22 2, 30 9 L38 3 C 36 9, 36 15, 38 21 L30 15 C 22 22, 8 21, 2 12 Z" fill="${a}"/></svg>`;
+  const fishSvg = (size, a, b) => `<svg width="${size}" height="${size}" viewBox="-10 -10 120 124"><g transform="rotate(10 50 52)"><g transform="translate(0 6)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${FA}" stroke="${a}" stroke-width="11"/><path d="${FB}" stroke="${b}" stroke-width="11" stroke-opacity=".9"/><path d="M40 38 L60 38" stroke="#FFC531" stroke-width="8"/></g></g></svg>`;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const spawn = () => {
     if (document.hidden) return;
@@ -237,15 +237,15 @@ if (!reduce && document.body.animate) {
     const y0 = rnd(.15, .85) * innerHeight, dur = rnd(9000, 14000), W = innerWidth;
     for (let i = 0; i < n; i++) {
       const f = document.createElement('div'); f.className = 'drift';
-      const size = i === 0 ? rnd(34, 46) : rnd(20, 32), cols = ['#FFC531', '#6D4AFF', '#22C3E6', '#FFC531'];
-      f.innerHTML = fishSvg(size, cols[Math.floor(Math.random() * cols.length)]);
+      const size = i === 0 ? rnd(32, 44) : rnd(18, 30), swap = Math.random() < .4;
+      f.innerHTML = fishSvg(size, swap ? '#22C3E6' : '#6D4AFF', swap ? '#6D4AFF' : '#22C3E6');
       sea.append(f);
       const dy = i === 0 ? 0 : rnd(-60, 60), lag = i * rnd(250, 500), y = y0 + dy, wav = rnd(10, 26);
       const a = f.animate([
-        { transform: `translate(${W + 40}px, ${y}px) rotate(0deg)` },
-        { transform: `translate(${W * .66}px, ${y - wav}px) rotate(-6deg)`, offset: .33 },
-        { transform: `translate(${W * .33}px, ${y + wav}px) rotate(6deg)`, offset: .66 },
-        { transform: `translate(-80px, ${y}px) rotate(0deg)` }],
+        { transform: `translate(${W + 40}px, ${y}px) rotate(-80deg)` },
+        { transform: `translate(${W * .66}px, ${y - wav}px) rotate(-74deg)`, offset: .33 },
+        { transform: `translate(${W * .33}px, ${y + wav}px) rotate(-86deg)`, offset: .66 },
+        { transform: `translate(-80px, ${y}px) rotate(-80deg)` }],
         { duration: dur + i * 300, delay: lag, easing: 'linear', fill: 'both' });
       a.finished.then(() => f.remove());
     }
