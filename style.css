@@ -529,3 +529,11 @@ h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); font-weight: 800; letter-
 .hl-glow { position: absolute; z-index: -1; left: 0; right: 0; top: 64%; bottom: 6%; background: #FFC531; box-shadow: 0 0 22px 4px rgb(255 197 49 / .75); opacity: 0; pointer-events: none; }
 .stage .hl { background: none; }
 .stage .hl::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 64%; bottom: 6%; background: var(--violet); }
+.sim-dots { gap: 4px 8px; min-height: 26px; }
+.sim-fish { display: block; width: 26px; height: 26px; animation: popdot .35s cubic-bezier(.3,1.6,.5,1) backwards; }
+.sim-fish svg { display: block; overflow: visible; transform: rotate(-80deg); animation: fishwig 1.2s ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes fishwig { from { transform: rotate(-72deg); } to { transform: rotate(-88deg); } }
+@media (prefers-reduced-motion: reduce) { .sim-fish, .sim-fish svg { animation: none; } }
+.sim-dots span.sim-fish, .sim-dots span.sim-fish:nth-child(n) { width: 26px; height: 26px; border-radius: 0; background: none; }
+.sim-dots span.sim-fish, .sim-dots span.sim-fish:nth-child(n) { width: 32px; height: 32px; }
+.sim-dots { gap: 2px 4px; }

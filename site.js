@@ -112,7 +112,14 @@ if (range) {
     const v = +range.value, n = Math.floor(v * 12 / 30);
     amt.textContent = v; ppl.textContent = n; cta.textContent = `Je donne ${v} € par mois`;
     range.style.setProperty('--p', `${(v - range.min) / (range.max - range.min) * 100}%`);
-    dots.innerHTML = '<span></span>'.repeat(Math.min(n, 60));
+    const prev = dots.children.length, want = Math.min(n, 60);
+    while (dots.children.length > want) dots.lastElementChild.remove();
+    for (let i = prev; i < want; i++) {
+      const k = i % 5, a = k === 2 ? '#22C3E6' : '#6D4AFF', bb = k === 2 ? '#6D4AFF' : '#22C3E6';
+      const f = document.createElement('span'); f.className = 'sim-fish'; f.style.setProperty('--d', `${(i % 7) * -0.23}s`);
+      f.innerHTML = `<svg viewBox="-10 -10 120 124" width="32" height="32"><g transform="rotate(10 50 52)"><g transform="translate(0 6)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12 C 24 12, 14 40, 26 56 C 36 68, 46 72, 67 97" stroke="${a}" stroke-width="12"/><path d="M50 12 C 76 12, 86 40, 74 56 C 64 68, 54 72, 38 90" stroke="${bb}" stroke-width="12"/><path d="M40 38 L60 38" stroke="#FFC531" stroke-width="9"/></g></g></svg>`;
+      dots.append(f);
+    }
   };
   range.addEventListener('input', upd); upd();
 }
