@@ -537,3 +537,10 @@ h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); font-weight: 800; letter-
 .sim-dots span.sim-fish, .sim-dots span.sim-fish:nth-child(n) { width: 26px; height: 26px; border-radius: 0; background: none; }
 .sim-dots span.sim-fish, .sim-dots span.sim-fish:nth-child(n) { width: 32px; height: 32px; }
 .sim-dots { gap: 2px 4px; }
+.phero-art-on { background: none; }
+.phero-art-on .wrap { position: relative; }
+.phero-art { position: absolute; right: 2rem; top: 50%; translate: 0 -50%; width: clamp(150px, 17vw, 230px); }
+.phero-art .logo-anim { width: 100%; animation: none; }
+.phero-art .bulb-glow { top: 45%; }
+@media (max-width: 860px) { .phero-art { display: none; } }
+.phero-art .logo-anim .l-b { mix-blend-mode: multiply; }

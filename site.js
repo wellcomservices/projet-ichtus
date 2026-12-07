@@ -318,3 +318,32 @@ if (tabs.length) {
     po.querySelector('[name="nom"]').required = partner; pe.querySelector('[name="nom-p"]').required = !partner;
   }));
 }
+
+// Ampoule qui s'allume en boucle (page bénévole)
+document.querySelectorAll('.bulb-loop').forEach(box => {
+  if (reduce || !box.animate) return;
+  const svg = box.querySelector('svg'), g = box.querySelector('.bulb-glow');
+  const la = svg.querySelector('.l-a'), lb = svg.querySelector('.l-b'), bar = svg.querySelector('.l-bar'), rays = [...svg.querySelectorAll('.l-ray')];
+  const Y = '#FFC531', V = '#6D4AFF', C = '#22C3E6';
+  const flick = [0, 1, 0, 0, 1, 0, .4, 1, .3, 1, 1], offs = [0, .08, .12, .2, .26, .3, .4, .46, .5, .6, 1];
+  const st = { easing: 'steps(1, end)' };
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  const once = async () => {
+    const o = { duration: 2400, fill: 'forwards' };
+    const A = [
+      la.animate(flick.map((k, i) => ({ stroke: k > .5 ? Y : V, offset: offs[i], ...st })), o),
+      lb.animate(flick.map((k, i) => ({ stroke: k > .5 ? Y : C, offset: offs[i], ...st })), o),
+      g.animate(flick.map((k, i) => ({ opacity: k * .9, offset: offs[i], ...st })), o),
+      ...rays.map(r => r.animate(flick.map((k, i) => ({ opacity: .25 + k * .75, offset: offs[i], ...st })), o)),
+    ];
+    await pause(2400);
+    A.push(g.animate([{ opacity: .9, transform: 'scale(1)' }, { opacity: 1, transform: 'scale(1.7)' }], { duration: 1200, easing: 'ease-out', fill: 'forwards' }));
+    A.push(...rays.map((r, i) => r.animate([{ strokeWidth: 6 }, { strokeWidth: 9 }], { duration: 600, delay: i * 80, fill: 'forwards' })));
+    await pause(3000);
+    A.forEach(x => x.cancel());
+    la.animate([{ stroke: Y }, { stroke: V }], { duration: 700 });
+    lb.animate([{ stroke: Y }, { stroke: C }], { duration: 700 });
+    g.animate([{ opacity: 1, transform: 'scale(1.7)' }, { opacity: 0, transform: 'scale(1)' }], { duration: 700 });
+  };
+  (async () => { await pause(3000); for (;;) { if (!document.hidden) await once(); await pause(6000); } })();
+});
