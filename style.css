@@ -545,3 +545,13 @@ h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); font-weight: 800; letter-
 @media (max-width: 860px) { .phero-art { display: none; } }
 .phero-art .logo-anim .l-b { mix-blend-mode: multiply; }
 .stage .hl { display: inline-block; white-space: nowrap; line-height: 1.1; }
+
+/* Poissons classiques (essai) */
+.hf { --a: #FFC531; }
+.hf.f-c { --a: #22C3E6; }
+.hf.f-v { --a: #8B70FF; }
+.sim-dots span.sim-fish, .sim-dots span.sim-fish:nth-child(n) { width: 30px; height: 18px; }
+.sim-dots { gap: 8px 6px; }
+.sim-fish svg { transform: none; animation-name: fishwig2; }
+@keyframes fishwig2 { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+.drift { opacity: .9; }
