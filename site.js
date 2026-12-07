@@ -108,3 +108,47 @@ const sticky = document.getElementById('sticky-cta'), stage = document.querySele
 if (sticky && stage && 'IntersectionObserver' in window) {
   new IntersectionObserver(es => sticky.classList.toggle('show', !es[0].isIntersecting)).observe(stage);
 }
+
+// Le logo devient poisson et part vers la gauche, suivi du banc
+const wrap = document.querySelector('.logo-wrap'), school = document.querySelector('.hero-school'), stageEl = document.querySelector('.stage');
+if (wrap && school && stageEl && !reduce && wrap.animate) {
+  const run = () => {
+    const svg = wrap.querySelector('svg');
+    const sr = stageEl.getBoundingClientRect(), lr = svg.getBoundingClientRect();
+    const cx = lr.left + lr.width / 2 - sr.left, cy = lr.top + lr.height / 2 - sr.top;
+    school.style.left = `${cx}px`; school.style.top = `${cy}px`;
+    const away = cx + lr.width + 80;               // distance pour sortir à gauche
+    const rays = svg.querySelectorAll('.l-ray');
+    rays.forEach(r => r.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }));
+    // 1. l'ampoule se couche : tête vers la gauche, c'est un poisson
+    const turn = wrap.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-80deg) scale(.9)' }],
+      { duration: 700, delay: 200, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
+    turn.finished.then(() => {
+      // 2. il nage vers la gauche en ondulant
+      const swim = wrap.animate([
+        { transform: 'translateX(0) rotate(-80deg) scale(.9)' },
+        { transform: `translateX(${-away * .35}px) translateY(-14px) rotate(-74deg) scale(.9)` },
+        { transform: `translateX(${-away * .7}px) translateY(10px) rotate(-86deg) scale(.9)` },
+        { transform: `translateX(${-away}px) translateY(-6px) rotate(-78deg) scale(.9)` }],
+        { duration: 3200, easing: 'ease-in', fill: 'forwards' });
+      // 3. les petits poissons arrivent de la droite et le suivent
+      school.querySelectorAll('.hf').forEach((f, i) => {
+        const dist = sr.width / 2 + away + 500, d = 120 + i * 70;
+        f.animate([
+          { opacity: 0, transform: 'translateX(320px) rotate(-80deg)' },
+          { opacity: 1, offset: .15, transform: `translateX(${320 - dist * .15}px) translateY(-6px) rotate(-74deg)` },
+          { opacity: 1, offset: .6, transform: `translateX(${320 - dist * .6}px) translateY(6px) rotate(-86deg)` },
+          { opacity: 0, transform: `translateX(${320 - dist}px) rotate(-80deg)` }],
+          { duration: 3700, delay: d, easing: 'linear', fill: 'both' });
+      });
+      return swim.finished;
+    }).then(() => new Promise(r => setTimeout(r, 2600))).then(() => {
+      // 4. l'ampoule revient et se redessine
+      wrap.getAnimations().forEach(a => a.cancel());
+      rays.forEach(r => r.getAnimations().forEach(a => a.cancel()));
+      const fresh = svg.cloneNode(true); svg.replaceWith(fresh);
+      wrap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
+    });
+  };
+  setTimeout(run, 5200);
+}

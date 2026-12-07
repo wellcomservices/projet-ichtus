@@ -372,21 +372,11 @@ h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); font-weight: 800; letter-
 .banc { position: relative; background: #E3F7FB; overflow: hidden; padding: clamp(3.5rem, 7vw, 5rem) 0 0; }
 .banc-text { position: relative; z-index: 1; max-width: 44rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
 .banc-text p { color: var(--ink-soft); font-size: 1.125rem; }
-.sea { position: relative; height: 340px; margin-top: 1rem; }
-.school { position: absolute; top: 20px; left: 0; width: 720px; height: 300px; animation: swim 26s linear infinite; }
-@keyframes swim { from { transform: translateX(-760px); } to { transform: translateX(calc(100vw + 40px)); } }
-.f { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); overflow: visible; transform: rotate(80deg); animation: wiggle 1.4s ease-in-out var(--w) infinite alternate; }
-.f-big { animation-duration: 2.2s; }
-@keyframes wiggle { from { transform: rotate(72deg) translateX(-3px); } to { transform: rotate(88deg) translateX(3px); } }
-#fish path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 11; }
-.f { --a: var(--violet); --b: var(--cyan); }
-.f-c { --a: var(--cyan); --b: var(--violet); }
-.f .fa, .f use { color: inherit; }
-.f-big { --a: var(--violet); --b: var(--cyan); }
-#fish .fa { stroke: var(--a); }
-#fish .fb { stroke: var(--b); mix-blend-mode: multiply; }
-#fish .fbar { stroke: var(--yellow); stroke-width: 8; }
-@media (prefers-reduced-motion: reduce) {
-  .school { animation: none; left: 50%; transform: translateX(-50%); }
-  .f { animation: none; }
-}
+
+.banc { padding-bottom: clamp(3.5rem, 7vw, 5rem); }
+
+/* Le logo qui devient poisson */
+.logo-wrap { position: relative; z-index: 2; will-change: transform; }
+.hero-school { position: absolute; z-index: 1; left: 50%; top: 0; width: 0; height: 0; pointer-events: none; --m: screen; }
+.hf { position: absolute; left: var(--x); top: var(--y); opacity: 0; overflow: visible; }
+.hf.f-c { --a: #22C3E6; --b: #6D4AFF; }
