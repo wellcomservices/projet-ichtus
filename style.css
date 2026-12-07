@@ -380,3 +380,4 @@ h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); font-weight: 800; letter-
 .hero-school { position: absolute; z-index: 1; left: 50%; top: 0; width: 0; height: 0; pointer-events: none; --m: screen; }
 .hf { position: absolute; left: var(--x); top: var(--y); opacity: 0; overflow: visible; }
 .hf.f-c { --a: #22C3E6; --b: #6D4AFF; }
+.bulb-glow { position: absolute; z-index: -1; left: 50%; top: 42%; width: 190%; aspect-ratio: 1; margin: -95% 0 0 -95%; border-radius: 50%; background: radial-gradient(circle, rgb(255 197 49 / .55) 0%, rgb(255 197 49 / .18) 38%, rgb(255 197 49 / 0) 68%); opacity: 0; pointer-events: none; }
