@@ -404,3 +404,7 @@ h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); font-weight: 800; letter-
 @keyframes flood { 20% { opacity: 1; } to { opacity: 1; transform: scale(6); } }
 @keyframes introOut { to { opacity: 0; visibility: hidden; } }
 .intro-skip { position: absolute; right: 1.2rem; bottom: 1.2rem; background: none; border: 1px solid rgb(255 255 255 / .35); color: #CFCBE0; font: 600 .875rem var(--body); padding: .45rem 1rem; border-radius: 999px; cursor: pointer; }
+.drift-sea { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.drift { position: absolute; left: 0; top: 0; opacity: .85; }
+.drift svg { display: block; overflow: visible; }
+.bulb-glow { background: radial-gradient(circle, rgb(255 236 170 / .75) 0%, rgb(255 197 49 / .35) 30%, rgb(255 197 49 / .1) 52%, rgb(255 197 49 / 0) 70%); }

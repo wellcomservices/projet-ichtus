@@ -129,27 +129,39 @@ if (wrap && school && stageEl && !reduce && wrap.animate) {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const svgEl = () => wrap.querySelector('svg');
 
+  const Y = '#FFC531', V = '#6D4AFF', C = '#22C3E6';
+  // l'ampoule s'allume par à-coups, devient toute jaune, et brille de plus en plus
   const lightUp = async () => {
-    const svg = svgEl(), rays = svg.querySelectorAll('.l-ray'), bar = svg.querySelector('.l-bar');
-    glow.animate([{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1.15)', offset: .55 }, { opacity: .85, transform: 'scale(1)' }],
-      { duration: 1100, easing: 'ease-out', fill: 'forwards' });
-    svg.animate([{ filter: 'drop-shadow(0 0 0 rgba(255,197,49,0))' }, { filter: 'drop-shadow(0 0 18px rgba(255,197,49,.85))' }],
-      { duration: 900, fill: 'forwards' });
-    rays.forEach((r, i) => r.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.9)', opacity: 1 }, { transform: 'scale(1.5)', opacity: 1 }],
-      { duration: 700, delay: i * 90, easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'forwards' }));
-    bar.animate([{ stroke: '#FFC531' }, { stroke: '#FFF4CC' }, { stroke: '#FFC531' }], { duration: 900, iterations: 2 });
-    await wait(1100);
-    // la lumière vibre doucement
-    glow.animate([{ opacity: .85 }, { opacity: .55 }, { opacity: .85 }], { duration: 1300, iterations: 2, easing: 'ease-in-out' });
+    const svg = svgEl(), rays = [...svg.querySelectorAll('.l-ray')], la = svg.querySelector('.l-a'), lb = svg.querySelector('.l-b');
+    rays.forEach(r => r.getAnimations().forEach(x => x.cancel()));
+    const flick = [0, 1, 0, 0, 1, 0, .4, 1, .3, 1, 1];
+    const offs = [0, .08, .12, .2, .26, .3, .4, .46, .5, .6, 1];
+    const D = 2600, opt = { duration: D, easing: 'linear', fill: 'forwards' };
+    la.animate(flick.map((k, i) => ({ stroke: k > .5 ? Y : V, offset: offs[i], easing: 'steps(1, end)' })), opt);
+    lb.animate(flick.map((k, i) => ({ stroke: k > .5 ? Y : C, offset: offs[i], easing: 'steps(1, end)' })), opt);
+    glow.animate(flick.map((k, i) => ({ opacity: k * .9, transform: 'scale(1)', offset: offs[i], easing: 'steps(1, end)' })), opt);
+    rays.forEach(r => r.animate(flick.map((k, i) => ({ opacity: .25 + k * .75, offset: offs[i], easing: 'steps(1, end)' })), opt));
+    svg.animate(flick.map((k, i) => ({ filter: `drop-shadow(0 0 ${k * 16}px rgba(255,197,49,${k * .9}))`, offset: offs[i], easing: 'steps(1, end)' })), opt);
+    await wait(D);
+    // la lumière s'intensifie
+    glow.animate([{ opacity: .9, transform: 'scale(1)' }, { opacity: 1, transform: 'scale(1.9)' }], { duration: 1400, easing: 'ease-out', fill: 'forwards' });
+    svg.animate([{ filter: 'drop-shadow(0 0 16px rgba(255,197,49,.9))' }, { filter: 'drop-shadow(0 0 34px rgba(255,214,102,1)) brightness(1.25)' }], { duration: 1400, fill: 'forwards' });
+    rays.forEach((r, i) => r.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(2)', opacity: 1 }], { duration: 900, delay: i * 80, easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'forwards' }));
     await wait(2600);
   };
 
-  const lightOff = () => {
-    const svg = svgEl();
-    glow.getAnimations().forEach(a => a.cancel());
-    glow.animate([{ opacity: .85 }, { opacity: 0 }], { duration: 400, fill: 'forwards' });
-    svg.getAnimations().forEach(a => { if (a.effect && a.effect.target === svg) a.cancel(); });
-    svg.querySelectorAll('.l-ray').forEach(r => { r.getAnimations().forEach(a => a.cancel()); r.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }); });
+  // la lumière s'éteint, le logo reprend ses couleurs
+  const lightOff = async () => {
+    const svg = svgEl(), la = svg.querySelector('.l-a'), lb = svg.querySelector('.l-b');
+    glow.getAnimations().forEach(x => x.cancel());
+    glow.animate([{ opacity: 1, transform: 'scale(1.9)' }, { opacity: 0, transform: 'scale(1)' }], { duration: 700, fill: 'forwards' });
+    svg.getAnimations().forEach(x => { if (x.effect && x.effect.target === svg && !x.animationName) x.cancel(); });
+    la.getAnimations().forEach(x => { if (!x.animationName) x.cancel(); });
+    lb.getAnimations().forEach(x => { if (!x.animationName) x.cancel(); });
+    la.animate([{ stroke: Y }, { stroke: V }], { duration: 700 });
+    lb.animate([{ stroke: Y }, { stroke: C }], { duration: 700 });
+    svg.querySelectorAll('.l-ray').forEach(r => { r.getAnimations().forEach(x => x.cancel()); r.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }); });
+    await wait(900);
   };
 
   const swimAway = async () => {
@@ -188,16 +200,44 @@ if (wrap && school && stageEl && !reduce && wrap.animate) {
 
   const cycle = async () => {
     await introDone;
-    await wait(3600);                 // le premier dessin, puis un temps de repos
-    let first = true;
+    await wait(3200);                 // le premier dessin
     for (;;) {
       if (document.hidden) { await wait(1000); continue; }
-      if (!first) { await lightUp(); lightOff(); } else { lightOff(); }
-      first = false;
+      await lightUp();
+      await lightOff();
       await swimAway();
       await comeBack();
       await wait(5000);               // l'ampoule reste un moment au repos
     }
   };
   cycle();
+}
+
+// De temps en temps, un petit poisson (ou un petit banc) traverse la page
+if (!reduce && document.body.animate) {
+  const sea = document.createElement('div'); sea.className = 'drift-sea'; sea.setAttribute('aria-hidden', 'true'); document.body.append(sea);
+  const FA = 'M50 12 C 24 12, 14 40, 26 56 C 36 68, 46 72, 67 97', FB = 'M50 12 C 76 12, 86 40, 74 56 C 64 68, 54 72, 38 90';
+  const fishSvg = (size, a, b) => `<svg width="${size}" height="${size}" viewBox="-10 -10 120 124"><g transform="rotate(10 50 52)"><g transform="translate(0 6)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${FA}" stroke="${a}" stroke-width="11"/><path d="${FB}" stroke="${b}" stroke-width="11" stroke-opacity=".9"/><path d="M40 38 L60 38" stroke="#FFC531" stroke-width="8"/></g></g></svg>`;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const spawn = () => {
+    if (document.hidden) return;
+    const n = Math.random() < .45 ? 1 : Math.floor(rnd(2, 6));
+    const y0 = rnd(.15, .85) * innerHeight, dur = rnd(9000, 14000), W = innerWidth;
+    for (let i = 0; i < n; i++) {
+      const f = document.createElement('div'); f.className = 'drift';
+      const size = i === 0 ? rnd(30, 44) : rnd(18, 30), swap = Math.random() < .4;
+      f.innerHTML = fishSvg(size, swap ? '#22C3E6' : '#6D4AFF', swap ? '#6D4AFF' : '#22C3E6');
+      sea.append(f);
+      const dy = i === 0 ? 0 : rnd(-60, 60), lag = i * rnd(250, 500), y = y0 + dy, wav = rnd(10, 26);
+      const a = f.animate([
+        { transform: `translate(${W + 40}px, ${y}px) rotate(-80deg)` },
+        { transform: `translate(${W * .66}px, ${y - wav}px) rotate(-74deg)`, offset: .33 },
+        { transform: `translate(${W * .33}px, ${y + wav}px) rotate(-86deg)`, offset: .66 },
+        { transform: `translate(-80px, ${y}px) rotate(-80deg)` }],
+        { duration: dur + i * 300, delay: lag, easing: 'linear', fill: 'both' });
+      a.finished.then(() => f.remove());
+    }
+  };
+  const loop = () => { spawn(); setTimeout(loop, rnd(14000, 26000)); };
+  introDone.then(() => setTimeout(loop, rnd(6000, 10000)));
 }
