@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -31,8 +31,13 @@
   </div>
 </header>
 <main id="contenu">
+
 <section class="phero"><div class="wrap">
-<p class="eyebrow">Faire un don</p><h1>Deviens ambassadeur : soutiens l'évangélisation en ligne</h1><p class="lead">30 € permettent d'atteindre une personne et de l'accompagner vers Jésus. Ton don, ponctuel ou mensuel, prépare le lancement et fait vivre ICHTUS ensuite.</p></div></section>
+  <p class="eyebrow">Faire un don</p>
+  <h1>Deviens ambassadeur : soutiens l'évangélisation en ligne</h1>
+  <p class="lead">30 € permettent d'atteindre une personne et de l'accompagner vers Jésus. Ton don, ponctuel ou mensuel, prépare le lancement sur la Côte d'Azur et fait vivre ICHTUS ensuite.</p>
+</div></section>
+
 <section class="block reveal"><div class="wrap two">
   <div class="don">
     <h2>Je choisis mon don</h2>
@@ -41,27 +46,35 @@
       <label><input type="radio" name="freq"> Une fois</label>
     </div>
     <div class="don-amounts" role="radiogroup" aria-label="Montant du don">
-      <label><input type="radio" name="amt"><span>10 €</span></label>
-      <label><input type="radio" name="amt" checked><span>30 €</span></label>
-      <label><input type="radio" name="amt"><span>50 €</span></label>
-      <label><input type="radio" name="amt"><span>Autre</span></label>
+      <label><input type="radio" name="amt" data-note="Un coup de pouce régulier, qui nous aide à prévoir."><span>10 €</span></label>
+      <label><input type="radio" name="amt" checked data-note="Le montant que nous estimons nécessaire pour atteindre et accompagner une personne."><span>30 €</span></label>
+      <label><input type="radio" name="amt" data-note="Pour soutenir davantage le lancement et les premières vidéos."><span>50 €</span></label>
+      <label><input type="radio" name="amt" data-note="Chaque montant compte, du plus petit au plus grand."><span>Autre</span></label>
     </div>
-    <p class="don-note">30 € = une personne atteinte et accompagnée vers Jésus.</p>
+    <p class="don-note" id="don-note">Le montant que nous estimons nécessaire pour atteindre et accompagner une personne.</p>
     <a class="btn" href="#" data-demo-link>Je donne avec HelloAsso</a>
-    <p class="fine-dark">Paiement sécurisé par HelloAsso. Le reçu fiscal sera proposé une fois l'association déclarée.</p>
   </div>
   <div>
-    <h2>Où va mon don ?</h2>
-    <ul class="checks">
-      <li>Produire les vidéos qui touchent les personnes</li>
-      <li>Les diffuser là où elles cherchent</li>
-      <li>Équiper les conseillers des bons outils</li>
-      <li>Former les bénévoles avant le lancement</li>
+    <h2>Ton soutien contribue à</h2>
+    <ul class="contrib">
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><div><h3>Produire les contenus</h3><p>Écrire, tourner et monter les vidéos qui touchent les personnes.</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg></span><div><h3>Les diffuser</h3><p>Faire connaître ces vidéos là où les personnes cherchent.</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span><div><h3>Former et accompagner</h3><p>Préparer les conseillers et les soutenir pendant leur année d'accompagnement.</p></div></li>
     </ul>
   </div>
 </div></section>
 
 <section class="block block-white reveal"><div class="wrap">
+  <h2>Donner en toute confiance</h2>
+  <ul class="trust">
+    <li><h3>Paiement sécurisé</h3><p>Les dons passent par HelloAsso, plateforme française dédiée aux associations. ICHTUS ne voit jamais tes coordonnées bancaires.</p></li>
+    <li><h3>Mensuel ou ponctuel</h3><p>Le don mensuel peut être modifié ou arrêté à tout moment, sans justification.</p></li>
+    <li><h3>Destination des fonds</h3><p>Chaque euro sert le projet ICHTUS : contenus, diffusion, formation et accompagnement.</p></li>
+    <li><h3>Reçu fiscal</h3><p>L'association est en cours de création. Elle ne délivre pas encore de reçu fiscal ouvrant droit à une réduction d'impôt : nous te dirons clairement si et quand cela deviendra possible.</p></li>
+  </ul>
+</div></section>
+
+<section class="block reveal"><div class="wrap">
   <h2>D'autres façons de soutenir</h2>
   <div class="actus-list">
     <article><h3>Prier</h3><p>Reçois chaque mois les sujets de prière du projet.</p><a class="link" href="actualites.html#priere">Les sujets de prière</a></article>
@@ -100,6 +113,6 @@
   </div>
   <p class="wrap credit">Maquette · site créé par Wellcom</p>
 </footer>
-<script src="site.js?v=8" defer></script>
+<script src="site.js?v=9" defer></script>
 </body>
 </html>

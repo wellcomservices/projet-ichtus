@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -31,34 +31,25 @@
   </div>
 </header>
 <main id="contenu">
+
 <section class="phero"><div class="wrap">
-<p class="eyebrow">Bénévolat chrétien</p><h1>Deviens bénévole : une personne t'attend</h1><p class="lead">Et si tu accompagnais quelqu'un pendant un an, depuis chez toi ? ICHTUS cherche ses premiers conseillers et des bénévoles dans sept pôles, pour être prêts le jour du lancement.</p><div class="ctas"><a class="btn" href="#inscription">Je m'inscris</a></div></div></section>
-<section class="block reveal"><div class="wrap two">
-  <div><h2>Le rôle de conseiller</h2><p>Le conseiller est le cœur d'ICHTUS. Il accompagne une personne en ligne pendant un an : il l'écoute, répond à ses questions, découvre l'Évangile avec elle et l'aide à trouver une église.</p></div>
-  <ul class="checks">
-    <li>Tu es formé avant de commencer</li>
-    <li>Tu es soutenu par le pôle accompagnement</li>
-    <li>Tu échanges à distance, à ton rythme</li>
-    <li>Tu t'engages selon la charte d'engagement</li>
-  </ul>
+  <p class="eyebrow">Bénévolat chrétien</p>
+  <h1>Deviens bénévole : une personne t'attend</h1>
+  <p class="lead">ICHTUS cherche ses premiers conseillers et des bénévoles dans sept pôles pour être prêts le jour du lancement, le 7 mars 2027. Il y a deux façons de s'engager : choisis celle qui te ressemble.</p>
 </div></section>
 
-<section class="block block-white reveal"><div class="wrap">
-  <h2>D'autres façons de servir</h2>
-  <ul class="poles">
-    <li><h3>Prière et louange</h3><p>Prier pour les personnes et le projet.</p></li>
-    <li><h3>Événements et lives</h3><p>Animer ou préparer les directs.</p></li>
-    <li><h3>Médias et digital</h3><p>Tourner, monter, créer des visuels.</p></li>
-    <li><h3>Communication</h3><p>Faire connaître ICHTUS.</p></li>
-    <li><h3>Spirituel</h3><p>Enseigner et veiller sur l'équipe.</p></li>
-    <li><h3>Administration</h3><p>Gérer, organiser, compter.</p></li>
-  </ul>
+<section class="block reveal"><div class="wrap">
+  <div class="two-roles two-roles-top">
+    <div class="role role-main"><p class="tag">Engagement d'un an</p><h3>Devenir conseiller</h3><p>Tu accompagnes une personne en ligne pendant un an : tu l'écoutes, tu réponds à ses questions, tu découvres l'Évangile avec elle et tu l'aides à trouver une église.</p>
+      <ul class="checks checks-light"><li>Une formation avant de commencer</li><li>Le soutien du pôle accompagnement</li><li>Des échanges à distance, à ton rythme</li><li>Un engagement selon la charte</li></ul></div>
+    <div class="role"><p class="tag tag-soft">Selon ton temps</p><h3>Servir dans un pôle</h3><p>Tu veux aider sans accompagner quelqu'un pendant un an ? Rejoins un pôle : prière, médias, communication, événements, administration… Tu donnes le temps que tu peux.</p></div>
+  </div>
 </div></section>
 
 <section class="parcours reveal"><div class="wrap">
   <h2>Comment ça se passe</h2>
   <ol class="steps steps-4">
-    <li><span class="step-n">1</span><h3>Je m'inscris</h3><p>Avec le formulaire ci-dessous.</p></li>
+    <li><span class="step-n">1</span><h3>Je m'inscris</h3><p>Trois petites étapes, deux minutes.</p></li>
     <li><span class="step-n">2</span><h3>On m'appelle</h3><p>Pour faire connaissance et trouver ma place.</p></li>
     <li><span class="step-n">3</span><h3>Je suis formé</h3><p>Avant le lancement.</p></li>
     <li class="step-key"><span class="step-n">4</span><h3>Je commence</h3><p>Le jour J, avec toute l'équipe.</p></li>
@@ -67,17 +58,42 @@
 
 <section class="block reveal" id="inscription"><div class="wrap form-wrap">
   <h2>Je m'inscris comme bénévole</h2>
-  <form class="form" action="#" data-demo>
-    <div class="row"><label>Prénom<input name="prenom" autocomplete="given-name" required></label><label>Nom<input name="nom" autocomplete="family-name" required></label></div>
-    <div class="row"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><label>Téléphone<input type="tel" name="tel" autocomplete="tel" required></label></div>
-    <div class="row"><label>Ville<input name="ville" autocomplete="address-level2"></label><label>Mon église<input name="eglise"></label></div>
-    <label>Je souhaite servir comme
-      <select name="role" required><option value="">Choisir</option><option>Conseiller</option><option>Prière et louange</option><option>Événements et lives</option><option>Médias et digital</option><option>Communication</option><option>Spirituel</option><option>Administration</option><option>Je ne sais pas encore</option></select></label>
-    <label>Mes disponibilités<input name="dispo" placeholder="Par exemple : 2 heures par semaine, le soir"></label>
-    <label>Ce qui me motive<textarea name="motivation" rows="4"></textarea></label>
-    <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="consent"><input type="checkbox" required> J'accepte que mon église et ma motivation, qui peuvent révéler ma foi, soient utilisées par ICHTUS uniquement pour organiser mon bénévolat.</label>
-    <button class="btn" type="submit">J'envoie mon inscription</button>
+  <form class="form wizard" action="#" data-demo novalidate>
+    <ol class="wz-steps" aria-hidden="true"><li class="on">Mes coordonnées</li><li>Comment je veux servir</li><li>Mes disponibilités</li></ol>
+    <fieldset class="wz" data-step="1">
+      <legend>1. Mes coordonnées</legend>
+      <div class="row"><label>Prénom<input name="prenom" autocomplete="given-name" required></label><label>Nom<input name="nom" autocomplete="family-name" required></label></div>
+      <div class="row"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><label>Téléphone<input type="tel" name="tel" autocomplete="tel" required></label></div>
+      <label>Ville<input name="ville" autocomplete="address-level2"></label>
+      <div class="wz-nav"><button class="btn wz-next" type="button">Continuer</button></div>
+    </fieldset>
+    <fieldset class="wz" data-step="2">
+      <legend>2. Comment je veux servir</legend>
+      <div class="picks">
+        <label class="pick pick-key"><input type="radio" name="role" value="Conseiller" required><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5"/><path d="M13.5 15.5c1-.7 2-1 3-1 2.3 0 4.5 1.8 4.5 4.5"/></svg></span><span class="pick-t">Conseiller</span><span class="pick-s">Accompagner une personne pendant un an</span></label>
+        <label class="pick"><input type="radio" name="role" value="Prière et louange" required><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="pick-t">Prière et louange</span><span class="pick-s">Prier pour les personnes et le projet</span></label>
+        <label class="pick"><input type="radio" name="role" value="Événements et lives" required><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span><span class="pick-t">Événements et lives</span><span class="pick-s">Animer ou préparer les directs</span></label>
+        <label class="pick"><input type="radio" name="role" value="Médias et digital" required><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="pick-t">Médias et digital</span><span class="pick-s">Tourner, monter, créer</span></label>
+        <label class="pick"><input type="radio" name="role" value="Communication" required><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></span><span class="pick-t">Communication</span><span class="pick-s">Faire connaître ICHTUS</span></label>
+        <label class="pick"><input type="radio" name="role" value="Spirituel" required><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></span><span class="pick-t">Spirituel</span><span class="pick-s">Enseigner, veiller sur l'équipe</span></label>
+        <label class="pick"><input type="radio" name="role" value="Administration" required><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6l2 2h8v10H4z"/></svg></span><span class="pick-t">Administration</span><span class="pick-s">Gérer, organiser, compter</span></label>
+        <label class="pick"><input type="radio" name="role" value="Je ne sais pas encore" required><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="pick-t">Je ne sais pas encore</span><span class="pick-s">On en parlera ensemble</span></label>
+      </div>
+      <div class="wz-nav"><button class="btn btn-ghost wz-prev" type="button">Retour</button><button class="btn wz-next" type="button">Continuer</button></div>
+    </fieldset>
+    <fieldset class="wz" data-step="3">
+      <legend>3. Mes disponibilités et ma motivation</legend>
+      <label>Mes disponibilités<input name="dispo" placeholder="Par exemple : 2 heures par semaine, le soir"></label>
+      <div class="optional">
+        <p class="opt-k">Facultatif</p>
+        <label>Mon église<input name="eglise" data-sensitive></label>
+        <label>Ce qui me motive<textarea name="motivation" rows="4" data-sensitive></textarea></label>
+      </div>
+      <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" name="ok-contact" required> J'accepte qu'ICHTUS utilise mes coordonnées pour me recontacter au sujet du bénévolat.</label>
+      <label class="consent" id="consent-sensitive"><input type="checkbox" name="ok-sensible"> Si je renseigne mon église ou ma motivation, j'accepte expressément que ces informations, qui peuvent révéler mes convictions religieuses, soient utilisées uniquement pour organiser mon bénévolat.</label>
+      <div class="wz-nav"><button class="btn btn-ghost wz-prev" type="button">Retour</button><button class="btn" type="submit">J'envoie mon inscription</button></div>
+    </fieldset>
   </form>
 </div></section>
 
@@ -111,6 +127,6 @@
   </div>
   <p class="wrap credit">Maquette · site créé par Wellcom</p>
 </footer>
-<script src="site.js?v=8" defer></script>
+<script src="site.js?v=9" defer></script>
 </body>
 </html>

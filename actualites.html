@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -31,20 +31,41 @@
   </div>
 </header>
 <main id="contenu">
+
 <section class="phero"><div class="wrap">
-<p class="eyebrow">Actualités</p><h1>Le journal de bord du Projet ICHTUS</h1><p class="lead">Suis l'avancée du projet jusqu'au lancement officiel du 7 mars 2027, et porte-le dans la prière.</p></div></section>
+  <p class="eyebrow">Actualités</p>
+  <h1>Le journal de bord du Projet ICHTUS</h1>
+  <p class="lead">Les coulisses du projet jusqu'au lancement officiel du 7 mars 2027 : les avancées, les rencontres, les préparatifs, et les sujets de prière du mois.</p>
+</div></section>
+
 <section class="block reveal"><div class="wrap">
-  <h2>Les derniers articles</h2>
-  <div class="posts">
-    <article class="post"><p class="meta">Vie du projet · décembre 2026</p><h3>ICHTUS a trouvé son visage</h3><p>Un poisson qui devient ampoule : le logo reprend l'ichthys des premiers chrétiens et y allume une lumière. Les couleurs violet et cyan pour le Projet, bleu nuit pour la Communauté.</p></article>
-    <article class="post"><p class="meta">Vie du projet · décembre 2026</p><h3>Le compte à rebours est lancé</h3><p>Le lancement officiel est fixé au 7 mars 2027. D'ici là : déclarer l'association, former les premiers conseillers, tourner les premières vidéos.</p></article>
-    <article class="post"><p class="meta">Bénévolat · décembre 2026</p><h3>Nous cherchons nos premiers conseillers</h3><p>Le conseiller accompagne une personne pendant un an. Il est formé et soutenu. Les inscriptions sont ouvertes.</p><a class="link" href="benevole.html">Je m'inscris</a></article>
+  <div class="chips" role="group" aria-label="Filtrer par catégorie">
+    <button class="chip on" type="button" data-f="">Tout</button>
+    <button class="chip" type="button" data-f="Vie du projet">Vie du projet</button>
+    <button class="chip" type="button" data-f="Témoignages et rencontres">Témoignages et rencontres</button>
+    <button class="chip" type="button" data-f="Bénévolat">Bénévolat</button>
+    <a class="chip" href="#priere">Sujets de prière</a>
+  </div>
+  <div class="posts-grid"><article class="post-card post-feat" data-cat="Vie du projet">
+  <a class="pc-img" href="article-compte-a-rebours.html" tabindex="-1" aria-hidden="true"><img src="img/cover-lancement.svg" alt="" width="1200" height="630" loading="lazy"></a>
+  <div class="pc-body"><p class="meta"><span class="cat">Vie du projet</span> · <time datetime="2026-12-07">7 décembre 2026</time></p>
+  <h3><a href="article-compte-a-rebours.html">Le compte à rebours est lancé</a></h3><p>Rendez-vous le 7 mars 2027 pour le lancement officiel sur la Côte d'Azur.</p><a class="link" href="article-compte-a-rebours.html">Lire l'article</a></div>
+</article><article class="post-card" data-cat="Vie du projet">
+  <a class="pc-img" href="article-ichtus-trouve-son-visage.html" tabindex="-1" aria-hidden="true"><img src="img/cover-logo.svg" alt="" width="1200" height="630" loading="lazy"></a>
+  <div class="pc-body"><p class="meta"><span class="cat">Vie du projet</span> · <time datetime="2026-12-05">5 décembre 2026</time></p>
+  <h3><a href="article-ichtus-trouve-son-visage.html">ICHTUS a trouvé son visage</a></h3><p>Un poisson qui devient ampoule : l'histoire du logo et de ses couleurs.</p><a class="link" href="article-ichtus-trouve-son-visage.html">Lire l'article</a></div>
+</article><article class="post-card" data-cat="Bénévolat">
+  <a class="pc-img" href="article-premiers-conseillers.html" tabindex="-1" aria-hidden="true"><img src="img/cover-conseillers.svg" alt="" width="1200" height="630" loading="lazy"></a>
+  <div class="pc-body"><p class="meta"><span class="cat">Bénévolat</span> · <time datetime="2026-12-07">7 décembre 2026</time></p>
+  <h3><a href="article-premiers-conseillers.html">Nous cherchons nos premiers conseillers</a></h3><p>Ce que fait un conseiller, l'engagement que cela représente et la formation prévue.</p><a class="link" href="article-premiers-conseillers.html">Lire l'article</a></div>
+</article>
+    <p class="empty" hidden>Les premiers témoignages arriveront avec les premières rencontres. Reviens bientôt !</p>
   </div>
 </div></section>
 
-<section class="block block-white reveal" id="priere"><div class="wrap two">
-  <div><h2>Sujets de prière de décembre</h2><p>Merci de porter le projet avec nous ce mois-ci.</p></div>
-  <ul class="checks">
+<section class="block block-violet reveal" id="priere"><div class="wrap two">
+  <div><p class="eyebrow eyebrow-light">Mis à jour chaque mois</p><h2>Sujets de prière de décembre</h2><p>Merci de porter le projet avec nous ce mois-ci. Tu peux recevoir les sujets de prière chaque mois par e-mail.</p></div>
+  <ul class="checks checks-light">
     <li>Pour les premiers conseillers que Dieu appelle</li>
     <li>Pour la déclaration de l'association</li>
     <li>Pour les personnes qui verront les premières vidéos</li>
@@ -82,6 +103,6 @@
   </div>
   <p class="wrap credit">Maquette · site créé par Wellcom</p>
 </footer>
-<script src="site.js?v=8" defer></script>
+<script src="site.js?v=9" defer></script>
 </body>
 </html>

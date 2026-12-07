@@ -241,3 +241,68 @@ if (!reduce && document.body.animate) {
   const loop = () => { spawn(); setTimeout(loop, rnd(14000, 26000)); };
   introDone.then(() => setTimeout(loop, rnd(6000, 10000)));
 }
+
+// Formulaire bénévole en trois étapes
+document.querySelectorAll('form.wizard').forEach(form => {
+  const steps = [...form.querySelectorAll('.wz')], marks = [...form.querySelectorAll('.wz-steps li')];
+  form.classList.add('wz-on');
+  let cur = 0;
+  const show = i => {
+    cur = i;
+    steps.forEach((s, k) => s.hidden = k !== i);
+    marks.forEach((m, k) => { m.classList.toggle('on', k <= i); });
+    const first = steps[i].querySelector('input:not(.hp), select, textarea');
+    if (first) first.focus({ preventScroll: true });
+    form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+  const valid = s => {
+    const fields = [...s.querySelectorAll('input, select, textarea')].filter(f => !f.classList.contains('hp'));
+    for (const f of fields) if (!f.checkValidity()) { f.reportValidity(); return false; }
+    return true;
+  };
+  form.querySelectorAll('.wz-next').forEach(b => b.addEventListener('click', () => { if (valid(steps[cur])) show(cur + 1); }));
+  form.querySelectorAll('.wz-prev').forEach(b => b.addEventListener('click', () => show(cur - 1)));
+  // le consentement « données sensibles » n'est demandé que si l'église ou la motivation est renseignée
+  const sens = [...form.querySelectorAll('[data-sensitive]')], box = form.querySelector('[name="ok-sensible"]');
+  const upd = () => { const any = sens.some(f => f.value.trim()); box.required = any; box.closest('label').classList.toggle('needed', any); };
+  sens.forEach(f => f.addEventListener('input', upd)); upd();
+  form.addEventListener('submit', e => { if (!valid(steps[cur])) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  steps.forEach((s, k) => s.hidden = k !== 0);
+});
+
+// Montants du don : une explication par palier
+const note = document.getElementById('don-note');
+if (note) document.querySelectorAll('.don-amounts input').forEach(r => r.addEventListener('change', () => { note.textContent = r.dataset.note; }));
+
+// Filtres des actualités
+const chips = document.querySelectorAll('.chip[data-f]');
+if (chips.length) {
+  const cards = document.querySelectorAll('.posts-grid .post-card'), empty = document.querySelector('.posts-grid .empty');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.toggle('on', x === c));
+    let n = 0;
+    cards.forEach(card => { const ok = !c.dataset.f || card.dataset.cat === c.dataset.f; card.hidden = !ok; n += ok; });
+    if (empty) empty.hidden = n > 0;
+  }));
+}
+
+// Boutons de partage
+document.querySelectorAll('.share').forEach(box => {
+  const url = encodeURIComponent(location.href), t = encodeURIComponent(box.dataset.title);
+  const links = { whatsapp: `https://wa.me/?text=${t}%20${url}`, facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`, linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` };
+  box.querySelectorAll('a.sh').forEach(a => { a.href = links[a.dataset.net]; a.target = '_blank'; a.rel = 'noopener'; });
+  const cp = box.querySelector('[data-net="copy"]');
+  cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); cp.textContent = 'Lien copié'; } catch (e) { cp.textContent = location.href; } });
+});
+
+// Contact : église ou particulier
+const tabs = document.querySelectorAll('.tab[data-mode]');
+if (tabs.length) {
+  const po = document.querySelector('.partner-only'), pe = document.querySelector('.person-only');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { const on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+    const partner = t.dataset.mode === 'partner';
+    po.hidden = !partner; pe.hidden = partner;
+    po.querySelector('[name="nom"]').required = partner; pe.querySelector('[name="nom-p"]').required = !partner;
+  }));
+}

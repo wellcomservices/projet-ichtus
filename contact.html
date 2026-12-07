@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -31,27 +31,45 @@
   </div>
 </header>
 <main id="contenu">
+
 <section class="phero"><div class="wrap">
-<p class="eyebrow">Partenaires et contact</p><h1>Églises de la Côte d'Azur : évangélisons ensemble</h1><p class="lead">ICHTUS ne remplace pas l'église locale, il y conduit. Pour le lancement, nous cherchons des églises partenaires sur la Côte d'Azur, dans les Alpes-Maritimes et le Var, pour relayer les vidéos, envoyer des bénévoles et accueillir les personnes accompagnées.</p></div></section>
-<section class="block reveal"><div class="wrap two">
-  <div><h2>Ce qu'un partenariat change</h2>
-    <ul class="checks">
-      <li>Votre église relaie les vidéos et les lives</li>
-      <li>Des membres deviennent conseillers</li>
-      <li>Les personnes accompagnées près de chez vous vous sont confiées</li>
-    </ul>
+  <p class="eyebrow">Partenaires et contact</p>
+  <h1>Églises de la Côte d'Azur : évangélisons ensemble</h1>
+  <p class="lead">ICHTUS ne remplace pas l'église locale, il y conduit. Pour le lancement, nous cherchons des églises partenaires dans les Alpes-Maritimes et le Var.</p>
+</div></section>
+
+<section class="block reveal"><div class="wrap">
+  <h2>Ce qu'un partenariat change</h2>
+  <ul class="diff diff-3">
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg></span><h3>Relayer</h3><p>Votre église partage les vidéos et les lives auprès de ses membres et de leurs proches.</p></li>
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5"/><path d="M13.5 15.5c1-.7 2-1 3-1 2.3 0 4.5 1.8 4.5 4.5"/></svg></span><h3>Envoyer des bénévoles</h3><p>Des membres deviennent conseillers ou rejoignent un pôle, formés par ICHTUS.</p></li>
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M10 5h4"/><path d="M6 21V11l6-4 6 4v10"/><path d="M10 21v-4h4v4"/></svg></span><h3>Accueillir</h3><p>Les personnes accompagnées près de chez vous vous sont confiées quand elles sont prêtes.</p></li>
+  </ul>
+</div></section>
+
+<section class="block block-white reveal" id="formulaire"><div class="wrap form-wrap">
+  <h2>Nous écrire</h2>
+  <div class="tabs" role="tablist" aria-label="Type de demande">
+    <button class="tab on" type="button" role="tab" aria-selected="true" data-mode="partner">Je représente une église ou une organisation</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-mode="person">Je suis un particulier</button>
   </div>
-  <div class="form-wrap">
-    <h2>Nous écrire</h2>
-    <form class="form" action="#" data-demo>
-      <div class="row"><label>Nom<input name="nom" autocomplete="name" required></label><label>E-mail<input type="email" name="email" autocomplete="email" required></label></div>
-      <label>Objet<select name="objet"><option>Partenariat d'église</option><option>Bénévolat</option><option>Don</option><option>Presse</option><option>Je me pose des questions sur la foi</option><option>Autre</option></select></label>
-      <label>Message<textarea name="message" rows="5" required></textarea></label>
-      <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="consent"><input type="checkbox" required> J'accepte qu'ICHTUS utilise ces informations pour me répondre.</label>
-      <button class="btn" type="submit">J'envoie</button>
-    </form>
-  </div>
+  <form class="form" action="#" data-demo>
+    <div class="partner-only">
+      <div class="row"><label>Église ou organisation<input name="organisation" autocomplete="organization"></label><label>Ville<input name="ville" autocomplete="address-level2"></label></div>
+      <div class="row"><label>Votre nom<input name="nom" autocomplete="name" required></label><label>Votre fonction<input name="fonction" placeholder="Pasteur, responsable jeunesse…" autocomplete="organization-title"></label></div>
+      <label>Type de partenariat souhaité
+        <select name="partenariat"><option>Relayer les vidéos et les lives</option><option>Envoyer des bénévoles</option><option>Accueillir des personnes accompagnées</option><option>Plusieurs de ces formes</option><option>Je souhaite d'abord en savoir plus</option></select></label>
+    </div>
+    <div class="person-only" hidden>
+      <label>Votre nom<input name="nom-p" autocomplete="name"></label>
+      <label>Objet<select name="objet"><option>Bénévolat</option><option>Don</option><option>Presse</option><option>Je me pose des questions sur la foi</option><option>Autre</option></select></label>
+    </div>
+    <div class="row"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><label>Téléphone <span class="opt">(facultatif)</span><input type="tel" name="tel" autocomplete="tel"></label></div>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="consent"><input type="checkbox" required> J'accepte qu'ICHTUS utilise ces informations pour me répondre.</label>
+    <button class="btn" type="submit">J'envoie</button>
+  </form>
 </div></section>
 
 </main>
@@ -84,6 +102,6 @@
   </div>
   <p class="wrap credit">Maquette · site créé par Wellcom</p>
 </footer>
-<script src="site.js?v=8" defer></script>
+<script src="site.js?v=9" defer></script>
 </body>
 </html>
