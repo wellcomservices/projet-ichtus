@@ -93,8 +93,9 @@ if (map) {
     deps.forEach(x => x.classList.toggle('sel', x === p));
     name.textContent = `${p.dataset.id} · ${p.dataset.name}`;
     msg.textContent = p.dataset.id === '06' ? "C'est ici que tout commence. Rejoins l'équipe de lancement."
-      : local.includes(p.dataset.id) ? 'Tout près de notre premier foyer. Ton église peut être parmi les premières partenaires.'
-      : "Pas encore d'équipe ici. Et si c'était toi qui allumais la lumière dans ton département ?";
+      : ['83'].includes(p.dataset.id) ? 'Le Var fait partie du lancement. Ton église peut être parmi les premières partenaires.'
+      : local.includes(p.dataset.id) ? 'Tout près de notre premier foyer. Tu peux déjà devenir conseiller : on accompagne en ligne.'
+      : "ICHTUS commence sur la Côte d'Azur, puis s'ouvrira à toute la France. Tu peux déjà devenir conseiller : on accompagne en ligne, où que tu sois.";
   };
   deps.forEach(p => {
     p.addEventListener('mouseenter', () => show(p));
