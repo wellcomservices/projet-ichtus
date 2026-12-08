@@ -94,6 +94,11 @@ button[disabled]{opacity:.6;cursor:wait}
 .decli input:checked+span{border-color:var(--violet-dark);box-shadow:0 0 0 3px rgba(75,43,217,.18)}
 .decli input:checked+span em{color:var(--violet-dark)}
 .decli input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.idea{border:2px dashed var(--cyan);background:#F4FCFE}
+.file{display:flex;flex-wrap:wrap;align-items:center;gap:12px;cursor:pointer;font-size:.92rem;color:var(--ink-soft)}
+.file-btn{display:inline-block;padding:10px 18px;border-radius:999px;border:1.5px solid var(--violet-dark);color:var(--violet-dark);font:700 .95rem var(--display);background:#fff}
+#fichier:focus-visible+.file-btn,.file:focus-within .file-btn{outline:3px solid var(--cyan);outline-offset:2px}
 .hp{position:absolute;left:-9999px}
 .thanks{text-align:center;padding:40px 0}
 .thanks img{width:90px;margin-bottom:12px}
@@ -127,7 +132,7 @@ small.note{display:block;color:var(--ink-soft);font-size:.85rem;margin-top:10px}
     <ul>
       <li><b>C'est la première image d'ICHTUS.</b> Pour beaucoup de personnes en recherche, le logo sera le premier contact avec le projet, avant même une vidéo ou une parole.</li>
       <li><b>Vos réponses pèsent vraiment.</b> Le logo et le style qui ressortiront du questionnaire guideront le choix final de l'équipe.</li>
-      <li><b>Il vivra longtemps.</b> Le logo retenu sera sur le site, les vidéos, les réseaux et les objets d'ICHTUS dès le lancement, le 7 mars 2027.</li>
+      <li><b>Il vivra longtemps.</b> Le logo retenu sera sur le site, les vidéos, les réseaux et les objets d'ICHTUS, dès le lancement.</li>
     </ul>
     <p style="margin:12px 0 0;font-weight:600">ICHTUS se construit avec celles et ceux qu'il veut rejoindre. Vous en faites partie : merci de prendre ces 5 minutes.</p>
   </div>
@@ -220,12 +225,20 @@ small.note{display:block;color:var(--ink-soft);font-size:.85rem;margin-top:10px}
     <textarea id="pourquoi" name="pourquoi"></textarea></div>
   <div class="q"><label for="remarque">Un dernier mot pour l'équipe ICHTUS ?</label>
     <textarea id="remarque" name="remarque"></textarea></div>
+  <div class="card idea">
+    <h3>Vous avez une autre idée ?</h3>
+    <p class="help" style="color:var(--ink-soft)">Un symbole, un dessin, un logo que vous imaginez pour ICHTUS : partagez-le, c'est facultatif.</p>
+    <div class="q" style="margin-bottom:14px"><label for="idee" class="sr">Votre idée</label>
+      <textarea id="idee" name="idee" placeholder="Décrivez votre idée…"></textarea></div>
+    <label class="file"><input type="file" id="fichier" accept="image/*,application/pdf" class="sr"><span class="file-btn">Joindre un fichier</span><span id="file-name">Image ou PDF, 5 Mo maximum</span></label>
+    <p class="err" id="err-file" aria-live="polite"></p>
+  </div>
   <small class="note">En envoyant, vous acceptez que vos réponses anonymes servent uniquement au choix du logo d'ICHTUS.</small>
 </section>
 
 <section class="step thanks" data-step="6" aria-labelledby="t6" tabindex="-1">
   <h2 id="t6">Merci !</h2>
-  <p class="lead">Votre avis compte vraiment pour la suite. Le lancement d'ICHTUS est prévu le 7 mars 2027.</p>
+  <p class="lead">Votre avis compte vraiment pour la suite. Merci de faire partie de l'aventure ICHTUS.</p>
 </section>
 
 <p class="err" id="err" aria-live="polite"></p>
@@ -306,6 +319,20 @@ function valid() {
   return true;
 }
 
+const fileIn = document.getElementById('fichier');
+let fileData = null;
+fileIn.addEventListener('change', () => {
+  const fe = document.getElementById('err-file'), fn = document.getElementById('file-name');
+  fe.textContent = ''; fileData = null;
+  const file = fileIn.files[0];
+  if (!file) { fn.textContent = 'Image ou PDF, 5 Mo maximum'; return; }
+  if (file.size > 5 * 1024 * 1024) { fe.textContent = 'Ce fichier dépasse 5 Mo. Choisissez-en un plus léger.'; fileIn.value = ''; fn.textContent = 'Image ou PDF, 5 Mo maximum'; return; }
+  fn.textContent = file.name;
+  const rd = new FileReader();
+  rd.onload = () => { fileData = {nom: file.name, type: file.type, data: String(rd.result).split(',')[1]}; };
+  rd.readAsDataURL(file);
+});
+
 async function send() {
   if (f.site_web.value) return true; // robot
   const data = new FormData(f);
@@ -313,6 +340,7 @@ async function send() {
   out.append('date', new Date().toISOString());
   out.append('ordre', order.map(l => l.id).join(' > '));
   for (const k of new Set(data.keys())) if (k !== 'site_web') out.append(k, data.getAll(k).join(', '));
+  if (fileData) { out.append('fichier_nom', fileData.nom); out.append('fichier_type', fileData.type); out.append('fichier_data', fileData.data); }
   await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: out});
   return true;
 }
