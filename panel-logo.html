@@ -219,6 +219,7 @@ small.note{display:block;color:var(--ink-soft);font-size:.85rem;margin-top:10px}
 <section class="step" data-step="5" aria-labelledby="t5">
   <p class="kicker">Étape 4 sur 4</p>
   <h2 id="t5">Et si vous deviez choisir ?</h2>
+  <p class="help" style="color:var(--ink-soft)">Voici les 4 versions que vous avez préférées. Laquelle retiendriez-vous pour ICHTUS ?</p>
   <fieldset class="q" data-req><legend>Votre logo préféré</legend>
     <div class="pick" id="pick"></div></fieldset>
   <div class="q"><label for="pourquoi">Pourquoi celui-là ?</label>
@@ -277,8 +278,16 @@ document.getElementById('logos').innerHTML = order.map((l, i) => `
     <div class="q"><label for="aime_${l.id}">Ce que vous aimez</label><textarea id="aime_${l.id}" name="aime_${l.id}"></textarea></div>
     <div class="q"><label for="change_${l.id}">Ce que vous n'aimez pas, ce que vous changeriez</label><textarea id="change_${l.id}" name="change_${l.id}"></textarea></div>
   </div>`).join('');
-document.getElementById('pick').innerHTML = order.map(l =>
-  `<label><input type="radio" name="prefere" value="${esc(l.name)}"><span><img src="${src(l.v[l.main])}" alt="">${esc(l.name)}</span></label>`).join('');
+function renderPick() {
+  const pick = document.getElementById('pick');
+  const prev = (f.querySelector('input[name=prefere]:checked') || {}).value;
+  pick.innerHTML = order.map(l => {
+    const c = f.querySelector(`input[name=declinaison_${l.id}]:checked`);
+    const k = c ? parseInt(c.value, 10) - 1 : l.main;
+    return `<label><input type="radio" name="prefere" value="${esc(l.name)} (déclinaison ${k+1})"><span><img src="${src(l.v[k])}" alt="">${esc(l.name)}</span></label>`;
+  }).join('');
+  if (prev) { const again = [...pick.querySelectorAll('input')].find(i => i.value === prev); if (again) again.checked = true; }
+}
 
 const f = document.getElementById('f');
 const steps = [...f.querySelectorAll('.step')];
@@ -299,6 +308,7 @@ f.querySelectorAll('[data-max]').forEach(fs => {
 function show(i) {
   steps[cur].classList.remove('on');
   cur = i;
+  if (i === LAST) renderPick();
   steps[cur].classList.add('on');
   document.getElementById('bar').style.width = (cur / (steps.length - 1) * 100) + '%';
   prev.hidden = cur === 0 || cur > LAST;
