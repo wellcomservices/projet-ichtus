@@ -80,6 +80,16 @@ button[disabled]{opacity:.6;cursor:wait}
 .pick img{height:70px;max-width:100%;object-fit:contain}
 .pick input:checked+span{border-color:var(--violet-dark);box-shadow:0 0 0 3px rgba(75,43,217,.18)}
 .pick input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+.decli{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.decli{grid-template-columns:repeat(4,1fr)}}
+.decli label{cursor:pointer;position:relative}
+.decli input{position:absolute;opacity:0;width:1px;height:1px}
+.decli span{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;height:100%;padding:16px 8px 10px;border:2px solid var(--line);border-radius:14px;background:#fff}
+.decli img{height:78px;max-width:100%;object-fit:contain}
+.decli em{font-style:normal;font-size:.82rem;font-weight:600;color:var(--ink-soft);text-align:center}
+.decli input:checked+span{border-color:var(--violet-dark);box-shadow:0 0 0 3px rgba(75,43,217,.18)}
+.decli input:checked+span em{color:var(--violet-dark)}
+.decli input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
 .hp{position:absolute;left:-9999px}
 .thanks{text-align:center;padding:40px 0}
 .thanks img{width:90px;margin-bottom:12px}
@@ -220,11 +230,13 @@ small.note{display:block;color:var(--ink-soft);font-size:.85rem;margin-top:10px}
 const ENDPOINT = '';
 
 const LOGOS = [
-  {id:'theta',  name:'Le poisson écrit', desc:'Les lettres grecques Θ et Χ forment le poisson.', img:'img/panel/theta.png'},
-  {id:'bulle',  name:'La bulle', desc:'Un poisson en forme de bulle de discussion : la parole, le dialogue.', img:'img/panel/bulle.png'},
-  {id:'lignes', name:'Les lignes droites', desc:'Un poisson tracé en lignes nettes, or sur bleu nuit.', img:'img/panel/lignes.png'},
-  {id:'ampoule',name:"L'ampoule thêta", desc:"Une ampoule qui s'allume et dessine un poisson.", img:'img/panel/ampoule.svg'}
+  {id:'theta',  name:'Le poisson écrit', desc:'Les lettres grecques Θ et Χ forment le poisson.', v:['theta-1.png','theta-2.svg','theta-3.svg','theta-4.svg'], main:0},
+  {id:'bulle',  name:'La bulle', desc:'Un poisson en forme de bulle de discussion : la parole, le dialogue.', v:['bulle-1.svg','bulle-2.svg','bulle-3.svg','bulle-4.svg'], main:2},
+  {id:'lignes', name:'Les lignes droites', desc:'Un poisson tracé en lignes nettes.', v:['lignes-1.svg','lignes-2.svg','lignes-3.svg','lignes-4.svg'], main:0},
+  {id:'ampoule',name:"L'ampoule thêta", desc:"Une ampoule qui s'allume et dessine un poisson.", v:['ampoule-1.svg','ampoule-2.svg','ampoule-3.svg','ampoule-4.svg'], main:3}
 ];
+const TONS = ['Le plus sobre','Sobre','Plus souple','Le plus libre'];
+const src = f => 'img/panel/' + f;
 // ordre aléatoire pour ne pas favoriser le premier
 const order = LOGOS.slice().sort(() => Math.random() - .5);
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -232,16 +244,17 @@ document.getElementById('logos').innerHTML = order.map((l, i) => `
   <div class="card">
     <p class="kicker">Piste ${i+1}</p>
     <h3>${esc(l.name)}</h3>
-    <div class="logo-view${l.ink ? ' ink' : ''}"><img src="${l.img}" alt="Logo ${esc(l.name)}"></div>
-    <p class="help" style="color:var(--ink-soft);margin-top:-6px">${esc(l.desc)}</p>
-    <fieldset class="q" data-req><legend>Votre note</legend>
+    <p class="help" style="color:var(--ink-soft)">${esc(l.desc)} Voici 4 déclinaisons, de la plus sobre à la plus libre.</p>
+    <fieldset class="q" data-req><legend>La déclinaison que vous préférez</legend>
+      <div class="decli">${l.v.map((f, k) => `<label><input type="radio" name="declinaison_${l.id}" value="${k+1} (${TONS[k].toLowerCase()})"><span><img src="${src(f)}" alt="${esc(l.name)}, déclinaison ${k+1}"><em>${k+1} · ${TONS[k]}</em></span></label>`).join('')}</div></fieldset>
+    <fieldset class="q" data-req><legend>Votre note pour cette piste</legend>
       <div class="stars">${[1,2,3,4,5].map(n => `<label><input type="radio" name="note_${l.id}" value="${n}"><span aria-label="${n} sur 5">${n}</span></label>`).join('')}</div>
       <div class="scale"><span>Pas du tout</span><span>J'adore</span></div></fieldset>
     <div class="q"><label for="aime_${l.id}">Ce que vous aimez</label><textarea id="aime_${l.id}" name="aime_${l.id}"></textarea></div>
     <div class="q"><label for="change_${l.id}">Ce que vous n'aimez pas, ce que vous changeriez</label><textarea id="change_${l.id}" name="change_${l.id}"></textarea></div>
   </div>`).join('');
 document.getElementById('pick').innerHTML = order.map(l =>
-  `<label><input type="radio" name="prefere" value="${esc(l.name)}"><span><img src="${l.img}" alt="">${esc(l.name)}</span></label>`).join('');
+  `<label><input type="radio" name="prefere" value="${esc(l.name)}"><span><img src="${src(l.v[l.main])}" alt="">${esc(l.name)}</span></label>`).join('');
 
 const f = document.getElementById('f');
 const steps = [...f.querySelectorAll('.step')];
