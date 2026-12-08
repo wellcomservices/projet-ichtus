@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex, nofollow">
 <title>ICHTUS · Donnez votre avis sur le logo</title>
 <meta name="description" content="Questionnaire anonyme : aidez l'association ICHTUS à choisir son logo.">
-<link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,6 +16,7 @@ body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 header{padding:22px 0;display:flex;align-items:center;gap:12px}
 header img{width:34px;height:34px}
+header .tagh{font-size:.9rem;color:var(--ink-soft);border-left:1.5px solid var(--line);padding-left:12px}
 header b{font:800 1.15rem var(--display);letter-spacing:.06em}
 .progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 28px}
 .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .4s}
@@ -34,8 +34,12 @@ p.lead{font-size:1.15rem;color:var(--ink-soft)}
 .dark{background:var(--ink);color:#fff;border:0}
 .dark p{color:#D9D5EA}
 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 2px}
+.why{border:2px solid var(--violet)}
+.why ul{margin:0;padding-left:20px}.why li{margin:0 0 10px}.why li b{font-family:var(--display)}
 .pillars{display:grid;gap:12px;margin:18px 0}
-@media(min-width:620px){.pillars{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:620px){.why{border:2px solid var(--violet)}
+.why ul{margin:0;padding-left:20px}.why li{margin:0 0 10px}.why li b{font-family:var(--display)}
+.pillars{grid-template-columns:repeat(3,1fr)}}
 .pillars div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
 .pillars b{font-family:var(--display);display:block;margin-bottom:4px}
 .pillars p{margin:0;font-size:.95rem;color:var(--ink-soft)}
@@ -98,7 +102,7 @@ small.note{display:block;color:var(--ink-soft);font-size:.85rem;margin-top:10px}
 </head>
 <body>
 <div class="wrap">
-<header><img src="img/logo.svg" alt=""><b>ICHTUS</b></header>
+<header><b>ICHTUS</b><span class="tagh">Ensemble pour une nouvelle vie</span></header>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
 
 <form id="f" novalidate>
@@ -107,8 +111,8 @@ small.note{display:block;color:var(--ink-soft);font-size:.85rem;margin-top:10px}
 <!-- 1. Vision -->
 <section class="step on" data-step="1" aria-labelledby="t1">
   <p class="kicker">Questionnaire anonyme · 5 minutes</p>
-  <h1 id="t1">Aidez-nous à choisir le visage d'ICHTUS</h1>
-  <p class="lead">ICHTUS est une association chrétienne qui naît sur la Côte d'Azur. Avant de fixer son logo, nous voulons entendre des personnes comme vous.</p>
+  <h1 id="t1">Le visage d'ICHTUS, nous voulons le choisir avec vous</h1>
+  <p class="lead">ICHTUS est une association chrétienne qui naît sur la Côte d'Azur. Son logo n'est pas encore choisi, et nous ne voulons pas le décider seuls dans notre coin.</p>
   <div class="card dark">
     <h3 style="color:#fff">Notre vision</h3>
     <p>Beaucoup de gens se posent les grandes questions de la vie, seuls. ICHTUS veut que <strong style="color:var(--yellow)">personne ne reste seul avec ses questions</strong> : on part d'Internet, là où les gens cherchent, et on les accompagne jusqu'à une vraie communauté.</p>
@@ -117,6 +121,15 @@ small.note{display:block;color:var(--ink-soft);font-size:.85rem;margin-top:10px}
     <div><b>Ouvrir les questions</b><p>Des vidéos sur la vie et la foi, sans jargon.</p></div>
     <div><b>Annoncer l'Évangile</b><p>Un live pour découvrir le message de Jésus-Christ.</p></div>
     <div><b>Accompagner</b><p>Un conseiller pendant un an, jusqu'à une église locale.</p></div>
+  </div>
+  <div class="card why">
+    <h3>Pourquoi votre avis compte</h3>
+    <ul>
+      <li><b>C'est la première image d'ICHTUS.</b> Pour beaucoup de personnes en recherche, le logo sera le premier contact avec le projet, avant même une vidéo ou une parole.</li>
+      <li><b>Vos réponses pèsent vraiment.</b> Le logo et le style qui ressortiront du questionnaire guideront le choix final de l'équipe.</li>
+      <li><b>Il vivra longtemps.</b> Le logo retenu sera sur le site, les vidéos, les réseaux et les objets d'ICHTUS dès le lancement, le 7 mars 2027.</li>
+    </ul>
+    <p style="margin:12px 0 0;font-weight:600">ICHTUS se construit avec celles et ceux qu'il veut rejoindre. Vous en faites partie : merci de prendre ces 5 minutes.</p>
   </div>
   <div class="card">
     <h3>Pourquoi « ICHTUS » ?</h3>
@@ -211,7 +224,6 @@ small.note{display:block;color:var(--ink-soft);font-size:.85rem;margin-top:10px}
 </section>
 
 <section class="step thanks" data-step="6" aria-labelledby="t6" tabindex="-1">
-  <img src="img/logo.svg" alt="">
   <h2 id="t6">Merci !</h2>
   <p class="lead">Votre avis compte vraiment pour la suite. Le lancement d'ICHTUS est prévu le 7 mars 2027.</p>
 </section>
@@ -230,7 +242,7 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx1lGBsHQF97Zuhf177WRV
 
 const LOGOS = [
   {id:'theta',  name:'Le poisson écrit', desc:'Les lettres grecques Θ et Χ forment le poisson.', v:['theta-1.png','theta-2.svg','theta-3.svg','theta-4.svg'], main:0},
-  {id:'bulle',  name:'La bulle', desc:'Un poisson en forme de bulle de discussion : la parole, le dialogue.', v:['bulle-1.png','bulle-2.png','bulle-3.png','bulle-4.png'], main:2},
+  {id:'bulle',  name:'La bulle', desc:'Un poisson en forme de bulle de discussion : la parole, le dialogue.', v:['bulle-1.svg','bulle-2.svg','bulle-3.svg','bulle-4.svg'], main:2},
   {id:'lignes', name:'Les lignes droites', desc:'Un poisson tracé en lignes nettes.', v:['lignes-1.svg','lignes-2.svg','lignes-3.svg','lignes-4.svg'], main:0},
   {id:'ampoule',name:"L'ampoule thêta", desc:"Une ampoule qui s'allume et dessine un poisson.", v:['ampoule-1.svg','ampoule-2.svg','ampoule-3.svg','ampoule-4.svg'], main:3}
 ];
