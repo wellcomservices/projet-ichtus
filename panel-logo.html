@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ICHTUS · Donnez votre avis sur le logo</title>
+<meta name="description" content="Questionnaire anonyme : aidez l'association ICHTUS à choisir son logo.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--violet:#6D4AFF;--violet-dark:#4B2BD9;--cyan:#22C3E6;--yellow:#FFC531;--ink:#16132B;--ink-soft:#4A4760;--paper:#FAF8F3;--line:#E4E0D6;--display:"Plus Jakarta Sans",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:22px 0;display:flex;align-items:center;gap:12px}
+header img{width:34px;height:34px}
+header b{font:800 1.15rem var(--display);letter-spacing:.06em}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 28px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .4s}
+.step{display:none}
+.step.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}.progress span{transition:none}}
+.kicker{font:700 .78rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--violet-dark);margin:0 0 6px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 14px}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:800}
+h2{font-size:clamp(1.5rem,4.5vw,1.9rem);font-weight:800}
+h3{font-size:1.1rem;font-weight:700;margin:0 0 8px}
+p.lead{font-size:1.15rem;color:var(--ink-soft)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 18px}
+.dark{background:var(--ink);color:#fff;border:0}
+.dark p{color:#D9D5EA}
+.hl{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 2px}
+.pillars{display:grid;gap:12px;margin:18px 0}
+@media(min-width:620px){.pillars{grid-template-columns:repeat(3,1fr)}}
+.pillars div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.pillars b{font-family:var(--display);display:block;margin-bottom:4px}
+.pillars p{margin:0;font-size:.95rem;color:var(--ink-soft)}
+.q{margin:0 0 26px}
+.q>label,.q>legend{display:block;font:700 1.05rem var(--display);margin:0 0 4px;padding:0}
+.q .help{font-size:.92rem;color:var(--ink-soft);margin:0 0 10px}
+fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:500;font-size:.97rem;transition:.15s}
+.opts input:checked+span{background:var(--violet-dark);border-color:var(--violet-dark);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+.opts.col{flex-direction:column}
+.opts.col span{border-radius:12px;width:100%}
+textarea,input[type=text]{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
+textarea{min-height:92px}
+textarea:focus,input[type=text]:focus{outline:3px solid rgba(34,195,230,.45);border-color:var(--cyan)}
+.logo-view{background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;height:220px;margin:0 0 16px;border:1px solid var(--line)}
+.logo-view img{max-width:70%;max-height:170px}
+.logo-view.ink{background:var(--ink);border:0}
+.stars{display:flex;gap:6px}
+.stars label{cursor:pointer}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars span{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:700 1rem var(--display)}
+.stars input:checked+span{background:var(--yellow);border-color:#E0A800}
+.stars input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+.scale{display:flex;justify-content:space-between;max-width:262px;font-size:.8rem;color:var(--ink-soft);margin-top:4px}
+.nav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin:10px 0 50px}
+button{font:700 1rem var(--display);border:0;border-radius:999px;padding:14px 26px;cursor:pointer}
+.btn{background:var(--violet-dark);color:#fff}
+.btn:hover{background:#3d20c0}
+.ghost{background:transparent;color:var(--ink-soft);padding-left:4px}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+button[disabled]{opacity:.6;cursor:wait}
+.err{color:#B3261E;font-weight:600;font-size:.95rem;min-height:1.2em;margin:0}
+.count{font-size:.9rem;color:var(--ink-soft)}
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pick label{cursor:pointer;position:relative}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;font-weight:600;font-size:.92rem;text-align:center}
+.pick img{height:70px;max-width:100%;object-fit:contain}
+.pick input:checked+span{border-color:var(--violet-dark);box-shadow:0 0 0 3px rgba(75,43,217,.18)}
+.pick input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+.thanks{text-align:center;padding:40px 0}
+.thanks img{width:90px;margin-bottom:12px}
+small.note{display:block;color:var(--ink-soft);font-size:.85rem;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="img/logo.svg" alt=""><b>ICHTUS</b></header>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<form id="f" novalidate>
+<input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<!-- 1. Vision -->
+<section class="step on" data-step="1" aria-labelledby="t1">
+  <p class="kicker">Questionnaire anonyme · 5 minutes</p>
+  <h1 id="t1">Aidez-nous à choisir le visage d'ICHTUS</h1>
+  <p class="lead">ICHTUS est une association chrétienne qui naît sur la Côte d'Azur. Avant de fixer son logo, nous voulons entendre des personnes comme vous.</p>
+  <div class="card dark">
+    <h3 style="color:#fff">Notre vision</h3>
+    <p>Beaucoup de gens se posent les grandes questions de la vie, seuls. ICHTUS veut que <span class="hl" style="color:var(--ink)">personne ne reste seul avec ses questions</span> : on part d'Internet, là où les gens cherchent, et on les accompagne jusqu'à une vraie communauté.</p>
+  </div>
+  <div class="pillars">
+    <div><b>Ouvrir les questions</b><p>Des vidéos sur la vie et la foi, sans jargon.</p></div>
+    <div><b>Annoncer l'Évangile</b><p>Un live pour découvrir le message de Jésus-Christ.</p></div>
+    <div><b>Accompagner</b><p>Un conseiller pendant un an, jusqu'à une église locale.</p></div>
+  </div>
+  <div class="card">
+    <h3>Pourquoi « ICHTUS » ?</h3>
+    <p style="margin:0">ΙΧΘΥΣ veut dire « poisson » en grec. Chaque lettre ouvre un mot : <b>Jésus-Christ, Fils de Dieu, Sauveur</b>. C'était le signe de reconnaissance des premiers chrétiens. Notre slogan : <b>« Ensemble pour une nouvelle vie »</b>.</p>
+  </div>
+  <p class="count">Vos réponses sont anonymes : nous ne demandons ni nom, ni e-mail.</p>
+</section>
+
+<!-- 2. Profil -->
+<section class="step" data-step="2" aria-labelledby="t2">
+  <p class="kicker">Étape 1 sur 4</p>
+  <h2 id="t2">Qui êtes-vous ?</h2>
+  <p class="help" style="color:var(--ink-soft)">Juste pour comprendre qui voit quoi. Rien ne permet de vous identifier.</p>
+  <fieldset class="q" data-req><legend>Votre tranche d'âge</legend>
+    <div class="opts">
+      <label><input type="radio" name="age" value="moins de 18"><span>Moins de 18 ans</span></label>
+      <label><input type="radio" name="age" value="18-25"><span>18 à 25 ans</span></label>
+      <label><input type="radio" name="age" value="26-35"><span>26 à 35 ans</span></label>
+      <label><input type="radio" name="age" value="36-50"><span>36 à 50 ans</span></label>
+      <label><input type="radio" name="age" value="51-65"><span>51 à 65 ans</span></label>
+      <label><input type="radio" name="age" value="plus de 65"><span>Plus de 65 ans</span></label>
+    </div></fieldset>
+  <fieldset class="q" data-req><legend>Vous diriez que vous êtes plutôt…</legend>
+    <div class="opts col">
+      <label><input type="radio" name="profil" value="chrétien engagé dans une église"><span>Chrétien, engagé dans une église</span></label>
+      <label><input type="radio" name="profil" value="chrétien sans église régulière"><span>Chrétien, sans église régulière</span></label>
+      <label><input type="radio" name="profil" value="en recherche"><span>En recherche, je me pose des questions</span></label>
+      <label><input type="radio" name="profil" value="non croyant"><span>Pas croyant</span></label>
+      <label><input type="radio" name="profil" value="autre religion"><span>D'une autre religion</span></label>
+    </div></fieldset>
+  <fieldset class="q"><legend>Vous êtes…</legend>
+    <div class="opts">
+      <label><input type="radio" name="genre" value="femme"><span>Une femme</span></label>
+      <label><input type="radio" name="genre" value="homme"><span>Un homme</span></label>
+      <label><input type="radio" name="genre" value="non précisé"><span>Je préfère ne pas dire</span></label>
+    </div></fieldset>
+</section>
+
+<!-- 3. Attentes -->
+<section class="step" data-step="3" aria-labelledby="t3">
+  <p class="kicker">Étape 2 sur 4</p>
+  <h2 id="t3">Ce que vous attendez du logo</h2>
+  <fieldset class="q" data-req data-max="3"><legend>Le logo d'ICHTUS doit d'abord évoquer…</legend>
+    <p class="help">Choisissez jusqu'à 3 mots.</p>
+    <div class="opts">
+      <label><input type="checkbox" name="mots" value="Jésus-Christ"><span>Jésus-Christ</span></label>
+      <label><input type="checkbox" name="mots" value="la foi"><span>La foi</span></label>
+      <label><input type="checkbox" name="mots" value="la lumière"><span>La lumière</span></label>
+      <label><input type="checkbox" name="mots" value="l'espérance"><span>L'espérance</span></label>
+      <label><input type="checkbox" name="mots" value="l'accueil"><span>L'accueil</span></label>
+      <label><input type="checkbox" name="mots" value="la communauté"><span>La communauté</span></label>
+      <label><input type="checkbox" name="mots" value="la nouvelle vie"><span>La nouvelle vie</span></label>
+      <label><input type="checkbox" name="mots" value="la paix"><span>La paix</span></label>
+      <label><input type="checkbox" name="mots" value="la joie"><span>La joie</span></label>
+      <label><input type="checkbox" name="mots" value="le sérieux"><span>Le sérieux</span></label>
+      <label><input type="checkbox" name="mots" value="la modernité"><span>La modernité</span></label>
+      <label><input type="checkbox" name="mots" value="la tradition"><span>La tradition</span></label>
+    </div>
+    <p class="err" id="err-mots" aria-live="polite"></p></fieldset>
+  <div class="q"><label for="ressortir">Qu'aimeriez-vous voir ressortir dans le logo d'ICHTUS ?</label>
+    <p class="help">Une idée, un symbole, une couleur, une émotion…</p>
+    <textarea id="ressortir" name="ressortir"></textarea></div>
+  <div class="q"><label for="eviter">Et qu'est-ce qu'il faudrait surtout éviter ?</label>
+    <textarea id="eviter" name="eviter"></textarea></div>
+  <fieldset class="q"><legend>Le style que vous imaginez</legend>
+    <div class="opts">
+      <label><input type="radio" name="style" value="sobre et élégant"><span>Sobre et élégant</span></label>
+      <label><input type="radio" name="style" value="moderne et dynamique"><span>Moderne et dynamique</span></label>
+      <label><input type="radio" name="style" value="chaleureux et accueillant"><span>Chaleureux et accueillant</span></label>
+      <label><input type="radio" name="style" value="classique et traditionnel"><span>Classique et traditionnel</span></label>
+    </div></fieldset>
+</section>
+
+<!-- 4. Les logos -->
+<section class="step" data-step="4" aria-labelledby="t4">
+  <p class="kicker">Étape 3 sur 4</p>
+  <h2 id="t4">Quatre pistes ont retenu notre attention</h2>
+  <p class="lead" style="font-size:1.02rem">Rien n'est décidé. Dites-nous franchement ce qui vous plaît et ce que vous changeriez.</p>
+  <div id="logos"></div>
+</section>
+
+<!-- 5. Choix final -->
+<section class="step" data-step="5" aria-labelledby="t5">
+  <p class="kicker">Étape 4 sur 4</p>
+  <h2 id="t5">Et si vous deviez choisir ?</h2>
+  <fieldset class="q" data-req><legend>Votre logo préféré</legend>
+    <div class="pick" id="pick"></div></fieldset>
+  <div class="q"><label for="pourquoi">Pourquoi celui-là ?</label>
+    <textarea id="pourquoi" name="pourquoi"></textarea></div>
+  <div class="q"><label for="remarque">Un dernier mot pour l'équipe ICHTUS ?</label>
+    <textarea id="remarque" name="remarque"></textarea></div>
+  <small class="note">En envoyant, vous acceptez que vos réponses anonymes servent uniquement au choix du logo d'ICHTUS.</small>
+</section>
+
+<section class="step thanks" data-step="6" aria-labelledby="t6" tabindex="-1">
+  <img src="img/logo.svg" alt="">
+  <h2 id="t6">Merci !</h2>
+  <p class="lead">Votre avis compte vraiment pour la suite. Le lancement d'ICHTUS est prévu le 7 mars 2027.</p>
+</section>
+
+<p class="err" id="err" aria-live="polite"></p>
+<div class="nav" id="nav">
+  <button type="button" class="ghost" id="prev" hidden>← Retour</button>
+  <button type="button" class="btn" id="next">Commencer</button>
+</div>
+</form>
+</div>
+
+<script>
+// Adresse de réception des réponses (Google Sheet via Apps Script)
+const ENDPOINT = '';
+
+const LOGOS = [
+  {id:'theta',  name:'Le poisson écrit', desc:'Les lettres grecques Θ et Χ forment le poisson.', img:'img/panel/theta.png'},
+  {id:'bulle',  name:'La bulle', desc:'Un poisson en forme de bulle de discussion : la parole, le dialogue.', img:'img/panel/bulle.png'},
+  {id:'lignes', name:'Les lignes droites', desc:'Un poisson tracé en lignes nettes, or sur bleu nuit.', img:'img/panel/lignes.png'},
+  {id:'ampoule',name:"L'ampoule thêta", desc:"Une ampoule qui s'allume et dessine un poisson.", img:'img/panel/ampoule.svg'}
+];
+// ordre aléatoire pour ne pas favoriser le premier
+const order = LOGOS.slice().sort(() => Math.random() - .5);
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('logos').innerHTML = order.map((l, i) => `
+  <div class="card">
+    <p class="kicker">Piste ${i+1}</p>
+    <h3>${esc(l.name)}</h3>
+    <div class="logo-view${l.ink ? ' ink' : ''}"><img src="${l.img}" alt="Logo ${esc(l.name)}"></div>
+    <p class="help" style="color:var(--ink-soft);margin-top:-6px">${esc(l.desc)}</p>
+    <fieldset class="q" data-req><legend>Votre note</legend>
+      <div class="stars">${[1,2,3,4,5].map(n => `<label><input type="radio" name="note_${l.id}" value="${n}"><span aria-label="${n} sur 5">${n}</span></label>`).join('')}</div>
+      <div class="scale"><span>Pas du tout</span><span>J'adore</span></div></fieldset>
+    <div class="q"><label for="aime_${l.id}">Ce que vous aimez</label><textarea id="aime_${l.id}" name="aime_${l.id}"></textarea></div>
+    <div class="q"><label for="change_${l.id}">Ce que vous n'aimez pas, ce que vous changeriez</label><textarea id="change_${l.id}" name="change_${l.id}"></textarea></div>
+  </div>`).join('');
+document.getElementById('pick').innerHTML = order.map(l =>
+  `<label><input type="radio" name="prefere" value="${esc(l.name)}"><span><img src="${l.img}" alt="">${esc(l.name)}</span></label>`).join('');
+
+const f = document.getElementById('f');
+const steps = [...f.querySelectorAll('.step')];
+const next = document.getElementById('next'), prev = document.getElementById('prev'), err = document.getElementById('err');
+let cur = 0;
+const LAST = steps.length - 2;
+
+// 3 mots maximum
+f.querySelectorAll('[data-max]').forEach(fs => {
+  const max = +fs.dataset.max;
+  fs.addEventListener('change', () => {
+    const boxes = [...fs.querySelectorAll('input')];
+    const n = boxes.filter(b => b.checked).length;
+    boxes.forEach(b => { if (!b.checked) b.disabled = n >= max; });
+  });
+});
+
+function show(i) {
+  steps[cur].classList.remove('on');
+  cur = i;
+  steps[cur].classList.add('on');
+  document.getElementById('bar').style.width = (cur / (steps.length - 1) * 100) + '%';
+  prev.hidden = cur === 0 || cur > LAST;
+  next.textContent = cur === 0 ? 'Commencer' : cur === LAST ? 'Envoyer mes réponses' : 'Continuer';
+  document.getElementById('nav').hidden = cur > LAST;
+  err.textContent = '';
+  window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  const h = steps[cur].querySelector('h1,h2'); if (h && cur) { h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+}
+
+function valid() {
+  const missing = [...steps[cur].querySelectorAll('[data-req]')].filter(fs => !fs.querySelector('input:checked'));
+  if (missing.length) {
+    err.textContent = 'Il manque une réponse : ' + missing[0].querySelector('legend').textContent.toLowerCase() + '.';
+    missing[0].scrollIntoView({block:'center'});
+    return false;
+  }
+  return true;
+}
+
+async function send() {
+  if (f.site_web.value) return true; // robot
+  const data = new FormData(f);
+  const out = new URLSearchParams();
+  out.append('date', new Date().toISOString());
+  out.append('ordre', order.map(l => l.id).join(' > '));
+  for (const k of new Set(data.keys())) if (k !== 'site_web') out.append(k, data.getAll(k).join(', '));
+  await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: out});
+  return true;
+}
+
+next.addEventListener('click', async () => {
+  if (!valid()) return;
+  if (cur === LAST) {
+    next.disabled = true; next.textContent = 'Envoi…';
+    try { await send(); show(cur + 1); }
+    catch (e) { err.textContent = "L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez."; next.disabled = false; next.textContent = 'Envoyer mes réponses'; }
+    return;
+  }
+  show(cur + 1);
+});
+prev.addEventListener('click', () => show(cur - 1));
+</script>
+</body>
+</html>
