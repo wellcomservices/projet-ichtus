@@ -549,3 +549,11 @@ h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem); font-weight: 800; letter-
 .examples { margin-top: 1.6rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 1.1rem 1.3rem; display: grid; gap: .35rem; }
 .examples p:not(.opt-k) { color: var(--ink-soft); margin: 0 !important; }
 .examples b { color: var(--violet-dark); }
+
+/* Vidéo de présentation */
+.film { background: var(--ink); color: #fff; padding: clamp(3rem, 6vw, 5rem) 0; }
+.film h2 { color: #fff; }
+.film .section-lead { color: #CFCBE0; }
+.film-head { text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem; }
+.film-frame { max-width: 980px; margin-inline: auto; border-radius: 24px; overflow: hidden; border: 1px solid #3A3556; box-shadow: 0 30px 60px rgb(0 0 0 / .35); background: #000; }
+.film-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }

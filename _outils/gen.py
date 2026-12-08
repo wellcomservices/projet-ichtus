@@ -49,7 +49,7 @@ def page(fname, title, desc, body, extra_head=''):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=22">
 {extra_head}{head_js}</head>
 <body{dark}>
 {intro_html}<a class="skip" href="#contenu">Aller au contenu</a>
@@ -135,6 +135,19 @@ home = f'''
 </section>
 
 
+
+
+<section class="film reveal" aria-labelledby="h-film">
+  <div class="wrap">
+    <div class="film-head"><h2 id="h-film">ICHTUS en une minute</h2><p class="section-lead">L'histoire de Léa, et pourquoi personne ne devrait rester seul avec ses questions.</p></div>
+    <div class="film-frame">
+      <video controls preload="none" playsinline poster="img/film-poster.jpg" width="1920" height="1080">
+        <source src="video/ichtus-presentation.mp4" type="video/mp4">
+        Ta navigation ne lit pas cette vidéo. <a href="video/ichtus-presentation.mp4">Télécharger la vidéo</a>.
+      </video>
+    </div>
+  </div>
+</section>
 
 <section class="parcours reveal" id="parcours">
   <div class="wrap">
